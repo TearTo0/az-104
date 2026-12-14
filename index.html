@@ -12,23 +12,35 @@ header{background:var(--brand);color:#fff;padding:36px 20px}
 header h1{margin:0 0 6px;font-size:34px}
 header p{margin:0;color:var(--lime)}
 .w{max-width:860px;margin:0 auto;padding:0 16px}
+html{scroll-padding-top:64px}
 .ch{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:24px 0}
 .ch h2{margin:0 0 6px;font-size:21px}
 .ch p{margin:0 0 12px;color:var(--muted)}
 .ch a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--brand);color:#fff;text-decoration:none;margin:0 8px 8px 0}
 .ch a.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
 a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.sitenav{background:#00352d;color:#e6f5c8;font-size:15px;line-height:1.4;position:sticky;top:0;z-index:10}
+.sitenav .sn-in{max-width:1180px;margin:0 auto;padding:6px 16px;display:flex;gap:4px 6px;flex-wrap:wrap;align-items:center}
+.sitenav .sn-t{font-weight:700;margin-right:8px;color:#fff;white-space:nowrap}
+.sitenav .sn-g{display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px;margin-right:10px}
+.sitenav .sn-c{font-weight:600;color:#fff;padding:0 4px 0 8px;border-left:1px solid rgba(255,255,255,.25);white-space:nowrap}
+.sitenav a{color:#e6f5c8;text-decoration:none;padding:8px 10px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+.sitenav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.sitenav a[aria-current="page"]{background:#e6f5c8;color:#00352d;font-weight:600}
+.sitenav a:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+@media (max-width:700px){.sitenav{position:static}html{scroll-padding-top:0}}
 </style>
 </head>
 <body>
+<nav class="sitenav" aria-label="站点导航"><div class="sn-in"><a class="sn-t" href="index.html" aria-current="page">AZ-104 首页</a><span class="sn-g"><a class="sn-c" href="#ch1">第一章 身份与治理</a><a href="chapter1/flows.html">流程图</a><a href="chapter1/notes.html">笔记</a><a href="chapter1/glossary.html">概念索引</a><a href="chapter1/flashcards.html">Flash cards</a></span><span class="sn-g"><a class="sn-c" href="#ch2">第二章 存储</a><a href="chapter2/flows.html">流程图</a><a href="chapter2/notes.html">笔记</a><a href="chapter2/glossary.html">概念索引</a><a href="chapter2/flashcards.html">Flash cards</a></span></div></nav>
 <header><div class="w"><h1>AZ-104 学习笔记</h1><p>Microsoft Azure Administrator 备考笔记与 flash cards</p></div></header>
 <main class="w">
-  <section class="ch">
+  <section class="ch" id="ch1">
     <h2>1. 身份与治理（20–25%）</h2>
     <p>Entra ID、users、groups、licenses、SSPR、Azure RBAC、management group、Azure Policy、locks、tags、Cost Management。</p>
     <a href="chapter1/flows.html">核心流程图</a><a class="alt" href="chapter1/notes.html">学习笔记</a><a class="alt" href="chapter1/glossary.html">概念索引</a><a class="alt" href="chapter1/flashcards.html">Flash cards（149 张）</a>
   </section>
-  <section class="ch">
+  <section class="ch" id="ch2">
     <h2>2. 存储（15–20%）</h2>
     <p>Storage account、redundancy 和 failover、access key、SAS、RBAC、firewall、private endpoint、encryption、access tier、lifecycle、soft delete、versioning、object replication、Azure Files、File Sync、AzCopy。</p>
     <a href="chapter2/flows.html">核心流程图</a><a class="alt" href="chapter2/notes.html">学习笔记</a><a class="alt" href="chapter2/glossary.html">概念索引</a><a class="alt" href="chapter2/flashcards.html">Flash cards（115 张）</a>
