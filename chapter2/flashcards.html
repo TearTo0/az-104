@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>AZ-104 第二章 Flash Cards</title>
+<meta name="claude:search" content="AZ-104 chapter 2 flashcards: storage accounts, redundancy, failover, access keys, SAS, RBAC data roles, storage firewall, private endpoint, encryption, access tiers, lifecycle, soft delete, versioning, immutable storage, object replication, Azure Files, File Sync, AzCopy">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#00463c; --brand-ink:#ffffff; --lime:#e6f5c8; --coral:#ff6f59;
+  --bg:#f6f8f4; --surface:#ffffff; --ink:#14211e; --muted:#55645f; --line:#d9e2dc;
+  --chip:#eef3ee; --chip-on:#00463c; --chip-on-ink:#fff; --known:#2f7d4f; --shadow:0 10px 30px rgba(0,40,30,.10);
+}
+[data-theme="dark"]{
+  --bg:#0d1513; --surface:#15211e; --ink:#e8efe9; --muted:#9db0a8; --line:#2a3a35;
+  --chip:#1c2a26; --chip-on:#e6f5c8; --chip-on-ink:#00463c; --known:#7fd39a; --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    --bg:#0d1513; --surface:#15211e; --ink:#e8efe9; --muted:#9db0a8; --line:#2a3a35;
+    --chip:#1c2a26; --chip-on:#e6f5c8; --chip-on-ink:#00463c; --known:#7fd39a; --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+header{background:var(--brand);color:var(--brand-ink);padding:28px 20px 22px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header h1{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:clamp(24px,5vw,38px);margin:0 0 6px;letter-spacing:-.01em}
+header p{margin:0;color:var(--lime);max-width:720px}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:14px}
+.stats b{font-family:"Inter Tight",sans-serif;font-size:20px;color:#fff;margin-right:4px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--surface);min-height:44px;padding:0 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);font-weight:600}
+.search{flex:1 1 200px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface)}
+.btn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer}
+.btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn[aria-pressed="true"]{background:var(--coral);color:#fff;border-color:var(--coral)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:thin}
+.chip{flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--chip);cursor:pointer;font-size:14px;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on)}
+main{padding:18px 0 60px}
+/* study card */
+.stage{display:flex;flex-direction:column;align-items:center;gap:14px}
+.pos{font-size:14px;color:var(--muted)}
+.card{width:100%;max-width:680px;min-height:360px;perspective:1400px;cursor:pointer;border:0;background:none;padding:0;text-align:left}
+.inner{position:relative;width:100%;min-height:360px;transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;padding:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:auto}
+.front{background:var(--brand);color:#fff;justify-content:center;align-items:center;text-align:center}
+.front .grp{position:absolute;top:18px;left:22px;font-size:13px;color:var(--lime);letter-spacing:.02em}
+.front .num{position:absolute;top:18px;right:22px;font-size:13px;color:var(--lime)}
+.front h2{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(26px,6vw,42px);margin:0;line-height:1.15}
+.front .hint{position:absolute;bottom:16px;font-size:13px;color:var(--lime);opacity:.85}
+.back{background:var(--surface);color:var(--ink);transform:rotateY(180deg);border:1px solid var(--line)}
+.back h3{font-family:"Inter Tight",sans-serif;margin:0 0 10px;font-size:20px;color:var(--ink)}
+.lbl{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;margin-bottom:6px}
+.lbl.def{background:var(--lime);color:#00463c}
+.lbl.rel{background:var(--coral);color:#fff;margin-top:14px}
+.back p{margin:0}
+.known-tag{color:var(--known);font-weight:600;font-size:13px}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.kbd{font-size:13px;color:var(--muted);text-align:center}
+/* table */
+.grouph{font-family:"Inter Tight",sans-serif;font-size:18px;margin:26px 0 8px;padding-left:10px;border-left:4px solid var(--coral)}
+.grouph small{font-family:Inter,sans-serif;font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;font-size:14.5px}
+th{background:var(--chip);font-weight:600;font-size:13px;color:var(--muted)}
+td.term{font-family:"Inter Tight",sans-serif;font-weight:700;width:24%;min-width:130px}
+td.term .n{display:block;font-family:Inter;font-weight:400;font-size:12px;color:var(--muted)}
+td.rel{color:var(--muted);width:30%}
+tr.k td.term::after{content:" ✓";color:var(--known)}
+.hide-back td.def,.hide-back td.rel{filter:blur(6px);cursor:pointer;transition:filter .2s}
+.hide-back td.def.show,.hide-back td.rel.show{filter:none}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+@media (max-width:640px){
+  table,thead,tbody,tr,td,th{display:block}
+  thead{display:none}
+  tr{border-bottom:1px solid var(--line);padding:8px 0}
+  td{border:0;padding:4px 12px;width:auto!important}
+  .face{padding:20px}
+  .card,.inner{min-height:420px}
+}
+@media (prefers-reduced-motion: reduce){
+  .inner{transition:none}
+}
+footer{color:var(--muted);font-size:13px;padding:0 0 40px}
+</style>
+</head>
+<body>
+<style>
+.sitenav{background:#00352d;color:#e6f5c8;font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.4}
+.sitenav .sn-in{max-width:1180px;margin:0 auto;padding:6px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sitenav .sn-t{font-weight:700;margin-right:8px;color:#fff;white-space:nowrap}
+.sitenav a{color:#e6f5c8;text-decoration:none;padding:8px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+.sitenav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.sitenav a[aria-current="page"]{background:#e6f5c8;color:#00352d;font-weight:600}
+.sitenav a:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+</style><nav class="sitenav" aria-label="站点导航"><div class="sn-in"><span class="sn-t">AZ-104 第二章</span><a href="flows.html">流程图</a><a href="notes.html">学习笔记</a><a href="glossary.html">概念索引</a><a href="flashcards.html" aria-current="page">Flash cards</a></div></nav>
+<header>
+  <div class="wrap">
+    <h1>AZ-104 第二章 Flash Cards</h1>
+    <p>存储：从 storage account 到迁移工具的全部概念，按「先建 account 和定 redundancy → 再管谁能进、从哪进、怎么加密 → 再管数据放哪个 tier、怎么防丢 → 最后是 Files 和工具」的关联顺序排列。正面是名词，翻面看定义和关联/陷阱。</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+<div class="bar">
+  <div class="wrap">
+    <div class="row">
+      <div class="seg" role="group" aria-label="视图">
+        <button type="button" data-view="card" aria-pressed="true">卡片</button>
+        <button type="button" data-view="table" aria-pressed="false">表格</button>
+      </div>
+      <input class="search" id="q" type="search" placeholder="搜索名词或解释…" aria-label="搜索">
+      <button type="button" class="btn" id="shuffle" aria-pressed="false">打乱</button>
+      <button type="button" class="btn" id="onlyNew" aria-pressed="false">只看未掌握</button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="按主题筛选"></div>
+  </div>
+</div>
+<main><div class="wrap" id="app"></div></main>
+<footer><div class="wrap">内容来自「AZ-104 Preparation Guide」第二章笔记和 Ep16–Ep19 视频脑图，并对照 Microsoft Learn 修正了视频里的错误说法。掌握状态只保存在这个浏览器里。</div></footer>
+
+<script>
+{
+const GROUPS = [
+  ["sa", "① Storage account 基础", "数据放在哪"],
+  ["rd", "② Redundancy 与 failover", "要扛住哪一级故障"],
+  ["au", "③ 访问授权", "谁能进来"],
+  ["nw", "④ 网络访问", "从哪里进来"],
+  ["en", "⑤ Encryption", "key 由谁管"],
+  ["bl", "⑥ Blob 与 access tier", "放在哪个 tier"],
+  ["lc", "⑦ Lifecycle management", "自动转 tier 和删除"],
+  ["dp", "⑧ Data protection", "防误删和误改"],
+  ["or", "⑨ Object replication", "复制到指定 account"],
+  ["fi", "⑩ Azure Files 与 File Sync", "挂载成盘的 share"],
+  ["tl", "⑪ 迁移和管理工具", "怎么把数据搬进来"]
+];
+/* [group, term, 定义/含义, 关联/陷阱] — 数组顺序即关联顺序 */
+const CARDS = [
+["sa", "Storage account", "一个 region 里的存储和复制单位，提供 Blob、Files、Queue、Table 四种数据服务的统一 namespace。redundancy、network、encryption 等设置都在 account 级别。", "不同 region 或不同 redundancy 的数据要放在不同 account。"],
+["sa", "Storage account name", "account 名全局唯一，3–24 位，只能小写字母和数字，因为它会成为公开 URL 的一部分。", "题目给的名字里有大写、连字符或超过 24 位 → 不合法。Container 名才允许连字符。"],
+["sa", "Service endpoint URL", "每种服务有自己的地址：https://账户名.blob.core.windows.net，以及 file、queue、table、dfs（Data Lake）。", "不要和网络里的 VNet service endpoint 混淆，那是 subnet 上开的功能。"],
+["sa", "Standard general-purpose v2（GPv2）", "默认也是推荐的 account type，支持 Blob、Files、Queue、Table 和全部 6 种 redundancy。", "GPv1 和 legacy Blob storage account 已在 2026 年退役，新建一律用 GPv2。"],
+["sa", "GPv1 / legacy Blob storage account", "旧的 account type，已在 2026 年退役，需要升级到 GPv2。", "升级到 GPv2 是单向的，不能降回去。Lifecycle 不支持 GPv1。"],
+["sa", "Premium block blobs", "用 SSD 的 account type，只放 block blob 和 append blob，适合低延迟、高 transaction 量。", "Premium account 只有 LRS 和 ZRS，没有 GRS。"],
+["sa", "Premium file shares", "用 SSD 的 FileStorage account，只放 Azure Files，支持 SMB 和 NFS。", "要 NFS file share → 只能选 Premium file shares。"],
+["sa", "Premium page blobs", "只放 page blob 的 Premium account，只有 LRS，用于 unmanaged disk 等。", "Managed disk 不放在你自己的 storage account 里。"],
+["sa", "Blob service", "存 unstructured data 的 object storage，通过 HTTP / HTTPS 和 REST 访问。", "题目说「通过 HTTP 访问 unstructured data」→ Blob。"],
+["sa", "Queue storage", "存大量消息的服务，用来在组件之间做异步缓冲（decouple）。", "单条消息最大 64 KB。"],
+["sa", "Table storage", "NoSQL 的 key-value 轻结构化数据存储。", "需要更多功能时会转向 Azure Cosmos DB for Table。"],
+["sa", "Block blob", "由 block 组成的 blob，存文件、图片、视频、备份，最常用。", "只有 block blob 能设 access tier、开 versioning、做 object replication。"],
+["sa", "Append blob", "只能在末尾追加的 blob，适合日志。", "Lifecycle 对 append blob 只能 delete，不能转 tier。"],
+["sa", "Page blob", "按 512 字节 page 随机读写的 blob，适合 VM disk（VHD）。", "Page blob 不支持 access tier。"],
+["sa", "Hierarchical namespace（Data Lake Storage Gen2）", "给 Blob 加上真实目录结构，用于大数据分析，endpoint 是 dfs。", "只能在创建 account 时开启；开了就不支持 object replication。"],
+["sa", "Secure transfer required", "只允许 HTTPS（和加密的 SMB）访问 account，默认开启。", "配合 Minimum TLS version 1.2 一起保护 encryption in transit。"],
+["sa", "Minimum TLS version", "account 允许的最低 TLS 版本，默认 1.2。", "老客户端只支持 TLS 1.0 会连不上。"],
+["rd", "Redundancy", "account 级的复制策略，决定数据存几份、放在哪。任何选项都至少 3 份。", "同步副本是 high availability，不是 backup：误删和损坏也会同步过去。"],
+["rd", "LRS（Locally redundant storage）", "一个 datacenter 里同步存 3 份，分布在不同 fault domain。最便宜，durability 11 个 9。", "扛不住整个 datacenter 或 zone 故障。"],
+["rd", "ZRS（Zone-redundant storage）", "在一个 region 的 3 个 availability zone 里同步存 3 份，durability 12 个 9。", "一个 zone 挂了还能读写。没有 zone 的 region 不提供 ZRS。不支持 Archive tier。"],
+["rd", "GRS（Geo-redundant storage）", "primary region 用 LRS，再异步复制到 paired region 的 LRS，共 6 份，durability 16 个 9。", "G 是 geo，不是 global。平时 secondary 不可读，failover 后才能用。"],
+["rd", "RA-GRS", "在 GRS 的基础上，平时就能通过 -secondary endpoint 读 secondary region。", "「region 挂了还要能读」→ RA-GRS 或 RA-GZRS。"],
+["rd", "GZRS（Geo-zone-redundant storage）", "primary region 用 ZRS，再异步复制到 paired region 的 LRS，同时扛 zone 和 region 故障。", "不支持 Archive tier。"],
+["rd", "RA-GZRS", "在 GZRS 的基础上，secondary region 平时可读，可用性和 durability 最高。", "最贵。"],
+["rd", "Paired region（secondary region）", "GRS / GZRS 复制到的目标 region，由 Microsoft 指定。", "不能自己选；要复制到任意 region 用 object replication。"],
+["rd", "Durability", "数据不丢失的概率：LRS 11 个 9，ZRS 12 个 9，GRS / GZRS 16 个 9。", "这是数据不丢的概率，不是可用性（SLA）。"],
+["rd", "Last Sync Time", "secondary region 最后一次和 primary 同步的时间点，之前的写入保证已复制。", "用来估算 failover 可能丢多少数据。Geo 复制通常延迟小于 15 分钟，但不保证。"],
+["rd", "Customer-managed planned failover", "primary 还正常时由客户发起的 failover，用来演练，不丢数据，之后可以 failback。", "和 unplanned 的区别：planned 不丢数据，account 保持 geo redundancy。"],
+["rd", "Customer-managed unplanned failover", "primary region 不可用时由客户发起，把 secondary 提升为 primary。", "可能丢失 Last Sync Time 之后的数据；完成后 account 变成 LRS，要重新配置 GRS。"],
+["rd", "Microsoft-managed failover", "整个 region 发生灾难时由 Microsoft 发起的 failover。", "最后手段，不能指望它，客户应该自己做 failover。"],
+["rd", "Redundancy conversion", "修改已有 account 的 redundancy。LRS、GRS、RA-GRS 之间可以直接改；加上或去掉 zone 要用 conversion 或手动 migration。", "Account 里有 Archive 数据时，要先 rehydrate 才能改成 ZRS 系列。"],
+["au", "Access key", "每个 account 两把 key，拥有 account 的全部权限，相当于 root 密码。", "只能 rotate，不能限定权限；regenerate 后用它签的 SAS 全部失效。"],
+["au", "Key rotation", "轮换 access key：让应用先改用 key2，再 regenerate key1，下次反过来，不中断服务。", "可以把 key 放进 Key Vault，并设 key expiration policy 提醒轮换。"],
+["au", "Connection string", "包含 account 名和 access key 的连接字符串，应用用它访问 storage。", "等同于 access key，泄露风险一样大。"],
+["au", "SAS（Shared access signature）", "带签名的 URL token，限定 resource、permissions、start / expiry time、allowed IP、allowed protocol，不暴露 key 就能委派访问。", "三种：user delegation、service、account。"],
+["au", "User delegation SAS", "用 Entra 凭据（user delegation key）签名的 SAS，只用于 Blob 和 Data Lake，最长 7 天。", "最安全、推荐。撤销方法：撤销 user delegation key 或删掉签名者的 role assignment。"],
+["au", "Service SAS", "用 account key 签名、只针对一个 service（如 Blob）的 SAS。", "关联 stored access policy 后可以单独撤销。"],
+["au", "Account SAS", "用 account key 签名，可覆盖一个或多个 service，还能做 service 级操作的 SAS。", "权限最大，不能关联 stored access policy，只能 rotate key 撤销。"],
+["au", "Ad hoc SAS", "不关联 stored access policy、参数全写在 URL 里的 SAS。", "无法单独撤销，只能等过期或 rotate key。"],
+["au", "Stored access policy", "定义在 container、file share、queue 或 table 上的 SAS 参数集合（时间、权限），每个最多 5 条。", "「撤销一个合作伙伴的 SAS，不影响其他人」→ 删除或修改他那条 policy，不要 rotate key。"],
+["au", "SAS permissions", "SAS 能做的操作：r（read）、w（write）、d（delete）、l（list）、a（add）、c（create）等。", "只给需要的最小权限；有效期尽量短，始终只允许 HTTPS。"],
+["au", "Data plane role", "用 Entra 身份读写数据时需要的 RBAC role，如 Storage Blob Data Owner / Contributor / Reader、Storage Queue Data …。", "Owner、Contributor 是 control plane role，只管资源，不能直接用 Entra 身份读数据。"],
+["au", "Storage Blob Data Contributor", "可以读、写、删 blob 和 container 的 data plane role。", "AzCopy 用 azcopy login 上传 blob 需要它（或 Owner 版本），只有 Contributor 不够。"],
+["au", "Storage Account Contributor", "管理 storage account 的 control plane role，包括 list keys。", "不能用 Entra 身份读数据，但能拿到 access key，等于间接拥有全部数据权限。"],
+["au", "Control plane vs data plane", "control plane 管资源本身（建 account、改设置，走 ARM）；data plane 管里面的数据（读写 blob）。", "题目问「能改设置但不能读数据」或反过来，就是在考这个区别。"],
+["au", "Allow storage account key access", "account 设置；关掉后 access key、account SAS、service SAS 都失效，只剩 Entra 和 user delegation SAS。", "强制所有访问走 Entra 的办法。"],
+["au", "Anonymous access", "不带任何凭据读取 blob。要先在 account 上开 Allow Blob anonymous access，container 才能设成 Blob 或 Container 级别。", "Container 设不了匿名访问 → account 级开关是关的。"],
+["au", "Container public access level", "Private（默认，不能匿名）、Blob（匿名可读 blob，不能 list）、Container（匿名可读并可 list）。", "只要能读具体文件但不让人列出清单 → Blob 级别。"],
+["nw", "Public network access", "account 的网络开关：Enabled from all networks（默认）、Enabled from selected virtual networks and IP addresses、Disabled。", "改成 selected 后，管理员在 portal 里浏览数据也要把自己的 client IP 加进去。"],
+["nw", "Storage firewall", "storage account 的网络规则集合：VNet rule、IP rule、resource instance rule 和 exceptions。", "只限制 data plane 访问，不限制 ARM 管理操作。"],
+["nw", "VNet rule", "允许某个 VNet 的 subnet 访问 account。subnet 要先开 Microsoft.Storage service endpoint。", "加了 VNet rule 还是连不上 → subnet 没开 service endpoint。"],
+["nw", "IP network rule", "允许指定 public IP 或 IP 范围访问 account。", "不能写 private 地址段（10.x、172.16–31.x、192.168.x）；on-premises 走 VPN 的私网地址加不进去。"],
+["nw", "Service endpoint（VNet）", "在 subnet 上开启，让流量走 Azure backbone 到 storage 的 public endpoint，并把来源识别为该 subnet。免费，不用改 DNS。", "不管 on-premises 流量；目标仍是 public IP。"],
+["nw", "Private endpoint", "在 VNet 的 subnet 里给 storage account 的某个 sub-resource（blob、file 等）分配一个 private IP，流量完全不走公网。", "On-premises 经 VPN 或 ExpressRoute 访问 storage → private endpoint + DNS forwarding。按小时和流量收费。"],
+["nw", "Private DNS zone（privatelink）", "让 account 的域名解析到 private endpoint 的 private IP，如 privatelink.blob.core.windows.net。", "DNS 没配好会继续解析到 public IP，连接被 firewall 拒绝。"],
+["nw", "Trusted Microsoft services", "firewall 的 exception，允许 Azure Backup、Event Grid 等受信任服务绕过网络规则。", "开了 firewall 后 Azure Backup 失败 → 勾选这个 exception。"],
+["nw", "Resource instance rule", "按资源实例放行某个 Azure 服务（如某个 Synapse workspace）访问 account。", "比 trusted services 更精细。"],
+["en", "Storage Service Encryption（SSE）", "所有写入 storage 的数据 at rest 自动用 AES-256 加密，对用户透明。", "不能关闭；「关闭加密提高性能」是错误选项。"],
+["en", "Microsoft-managed key", "默认的加密 key，由 Microsoft 生成和轮换。", "你什么都不用管，但也不能自己撤销。"],
+["en", "Customer-managed key（CMK）", "自己在 Key Vault 或 Managed HSM 里管理的加密 key，可以自己轮换和撤销。", "Key Vault 要开 soft delete 和 purge protection；account 要用 managed identity 访问 key。禁用 key 后数据就读不了。"],
+["en", "Key Vault（for CMK）", "存放 CMK 的服务，storage account 通过 managed identity 获取 key。", "配 CMK 失败 → 检查 purge protection 和 managed identity 的 key 权限。"],
+["en", "Infrastructure encryption", "在 service 层加密之外，再在基础设施层用另一把 key 加密一次（double encryption）。", "只能在创建 account 时开启。"],
+["en", "Encryption scope", "在 container 或 blob 级别使用不同的加密 key。", "多租户应用想让不同客户的数据用不同 key 时用它。"],
+["bl", "Container", "blob 的逻辑分组，相当于一级文件夹。名字 3–63 位，小写字母、数字和连字符。", "Container 不能嵌套，folder 是虚拟的（名字里的 / 前缀）。"],
+["bl", "Access tier", "block blob 的存储层级：Hot、Cool、Cold（在线）和 Archive（离线）。越冷存储越便宜、访问越贵。", "只有 block blob 能设 tier。"],
+["bl", "Hot tier", "经常访问的数据，存储最贵、访问最便宜，没有 minimum retention。", "访问频繁的数据放 Hot 反而总成本更低。"],
+["bl", "Cool tier", "不常访问、至少存 30 天的在线数据。", "30 天内删除或移走要补足 30 天的存储费。"],
+["bl", "Cold tier", "很少访问、至少存 90 天，但需要立即可读的在线数据。", "「很少用但要马上能读」→ Cold，不是 Archive。"],
+["bl", "Archive tier", "几乎不访问、能等数小时的离线数据，存储最便宜，至少 180 天。", "不能直接读，要先 rehydrate。只支持 LRS、GRS、RA-GRS。"],
+["bl", "Default access tier", "account 级的默认 tier，只能是 Hot 或 Cool。", "改默认值会影响所有 inferred blob，并收取 tier change 费用。"],
+["bl", "Inferred tier", "没有显式设置 tier 的 blob，继承 account 的 default access tier。", "显式设过 tier 的 blob 不跟着 default 变。"],
+["bl", "Minimum retention / early deletion", "Cool 30 天、Cold 90 天、Archive 180 天。提前删除、覆盖或移出 tier，按剩余天数收 early deletion 费。", "Cool 存 21 天就删 → 还要付 9 天的费用。"],
+["bl", "Rehydrate", "把 Archive 的 blob 变回在线 tier：Set Blob Tier 改 tier，或 Copy Blob 复制到在线 tier。", "Copy 方式可以避开 early deletion，但要付两份存储。Lifecycle 不能 rehydrate。"],
+["bl", "Rehydrate priority", "Standard priority 最长约 15 小时；High priority 更快（小于 10 GB 一般 1 小时内）但更贵。", "紧急要读 Archive 数据 → High priority。"],
+["lc", "Lifecycle management policy", "account 级的 JSON 规则集合，每天自动把 blob 转 tier 或删除。", "每天运行一次，新 policy 最长 24 小时后才生效。"],
+["lc", "Lifecycle rule", "一条 rule = filter（哪些 blob）+ action（转 tier 或删除）+ 条件（天数）。", "「90 天转 Cool，180 天删除」是一条 rule 里的两个 action。"],
+["lc", "Filter（prefixMatch / blobTypes / blobIndexMatch）", "按 container/folder 前缀、blob type、blob index tag 选中 blob。", "Rule 只作用于匹配 prefix 的 blob，其他 blob 保持原 tier。"],
+["lc", "Lifecycle actions", "tierToCool、tierToCold、tierToArchive、delete；可分别作用于 base blob、snapshot、version。", "append blob 只能 delete。"],
+["lc", "Lifecycle conditions", "daysAfterModificationGreaterThan、daysAfterCreationGreaterThan、daysAfterLastAccessTimeGreaterThan。", "按「最后访问时间」要先开 last access time tracking。"],
+["lc", "Last access time tracking", "account 设置，记录 blob 最后被读的时间，供 lifecycle 条件使用。", "开了才能用 enableAutoTierToHotFromCool；不开的话下载 blob 不会回到 Hot。"],
+["lc", "enableAutoTierToHotFromCool", "Cool 的 blob 被访问后自动移回 Hot。", "前提是开了 last access time tracking。"],
+["dp", "Blob soft delete", "删除的 blob 或 snapshot 在保留期（1–365 天）内可以用 Undelete 恢复。", "只救 blob，不救被删除的 container。"],
+["dp", "Container soft delete", "删除的 container 在保留期（1–365 天）内可以恢复。", "和 blob soft delete 各自独立开启。"],
+["dp", "Blob versioning", "每次修改或删除都自动保留旧 version，可以把旧 version 提升为 current。", "防误覆盖。只对 block blob 有效；开了 versioning 时删除的 blob 变成 previous version。"],
+["dp", "Snapshot（blob）", "手动创建的 blob 某一时刻的只读副本。", "和 versioning 的区别：snapshot 手动建，version 自动产生。"],
+["dp", "Change feed", "按顺序记录 account 里 blob 的所有变更日志。", "Point-in-time restore 和 object replication（source 端）都需要它。"],
+["dp", "Point-in-time restore", "把一个或多个 container 里的 block blob 还原到过去某一时刻。", "前提：versioning、change feed、blob soft delete 都开；restore 天数要小于 soft delete 保留天数。"],
+["dp", "Immutable storage（WORM）", "Write Once Read Many：保留期内任何人都不能删除或修改 blob。", "和 soft delete 不同：immutable 是根本删不掉。"],
+["dp", "Time-based retention policy", "按天数锁定 blob 的 immutability policy；locked 后不能缩短或删除，只能延长。", "合规要求「保存 7 年不可改」→ locked time-based retention。"],
+["dp", "Legal hold", "无固定期限的 immutability，直到明确移除 hold 为止。", "诉讼调查期间保留数据 → legal hold。"],
+["dp", "Azure Backup for blobs", "operational backup（本地，基于 soft delete 等）和 vaulted backup（复制到 vault）。", "Soft delete、versioning、snapshot 都不能替代 backup。"],
+["or", "Object replication", "把 block blob 从 source account 的 container 异步复制到你指定的 destination account 的 container。", "不是备份；目标 region 由你选，这点和 GRS 不同。"],
+["or", "Object replication prerequisites", "source 和 destination 都开 blob versioning，source 开 change feed；只支持 block blob。", "配置报错 → 先查两边 versioning 和 source change feed。不支持 hierarchical namespace。"],
+["or", "Replication policy", "定义 source 和 destination account 之间的复制，里面按 container 配 rule，可按 prefix 筛选。", "可以选复制全部已有对象、只复制新对象或自定义时间点。选只复制新对象时，已有 blob 不会复制。"],
+["or", "Destination container", "接收复制数据的 container，复制期间是只读的。", "不能往 destination container 写东西。"],
+["or", "Cross-tenant replication", "source 和 destination 在不同 Entra tenant 的 object replication。", "需要 source account 允许 cross-tenant replication。"],
+["fi", "Azure Files", "托管的 file share，可以用 SMB 或 NFS 挂载成网络驱动器。", "题目说「挂载成网络驱动器」「lift-and-shift file server」→ Files。"],
+["fi", "SMB protocol", "Windows、Linux、macOS 都能用的文件协议，走 TCP 445。", "挂载失败报网络错误 → ISP 或公司防火墙封了 445。"],
+["fi", "NFS protocol", "Linux 用的文件协议；Azure Files 只在 Premium file shares 上支持 NFS。", "NFS share 不支持 identity-based 认证，用网络规则控制。"],
+["fi", "File share tier", "Premium（SSD，provisioned）；Standard 的 Transaction optimized、Hot、Cool。", "这些是 share 的 tier，和 blob 的 access tier 不是一回事。"],
+["fi", "Share snapshot", "share 级的只读时间点副本，每个 share 最多 200 个，用来取回单个文件或目录。", "是整个 share 的快照，不是单个文件的。"],
+["fi", "Share soft delete", "误删 share 后在保留期（1–365 天，默认 7 天）内可以恢复。", "不能替代 backup。"],
+["fi", "Identity-based access（Azure Files）", "用身份而不是 key 访问 SMB share。identity source 三选一：on-premises AD DS、Microsoft Entra Domain Services、Microsoft Entra Kerberos。", "一个 account 只能选一种 identity source。"],
+["fi", "Share-level permission", "用 RBAC role 控制谁能访问 share：Storage File Data SMB Share Reader / Contributor / Elevated Contributor。", "用户有 NTFS 权限却打不开 share → 缺 share-level role。"],
+["fi", "Directory / file-level permission（NTFS ACL）", "挂载后在 Windows 里用 NTFS ACL 设目录和文件权限。", "两层都要满足才能访问：share-level 放行 + NTFS 允许。"],
+["fi", "Azure File Sync", "把本地 Windows Server 和 Azure file share 持续同步，并可以做 cloud tiering。", "「本地 server 保留快速访问，同时集中到云端」→ File Sync。"],
+["fi", "Storage Sync Service", "Azure File Sync 的顶层资源，里面建 sync group，并注册 server。", "Server 要装 Azure File Sync agent 并 register 到它。"],
+["fi", "Sync group", "定义一组要同步的 endpoint：一个 cloud endpoint + 多个 server endpoint。", "一个 sync group 只能有一个 cloud endpoint。"],
+["fi", "Cloud endpoint / Server endpoint", "Cloud endpoint 是 Azure file share；server endpoint 是某台已注册 server 上的路径。", "同一台 server 上同一个路径不能加进两个 sync group。"],
+["fi", "Cloud tiering", "本地只保留常用文件，冷文件只留指针，访问时再从云端取回。", "按卷剩余空间百分比或日期策略决定哪些文件 tier 出去。"],
+["tl", "Azure Storage Explorer", "Windows、macOS、Linux 上的桌面图形工具，可连多个 account，用 Entra、access key、SAS 或 connection string 连接。", "不能装在手机上。portal 里的 Storage browser 功能类似。"],
+["tl", "AzCopy", "命令行批量复制工具，支持 Blob 和 Files；azcopy login 用 Entra 登录，或在 URL 后加 SAS。", "Account 之间复制走 server-to-server，不经过本机。"],
+["tl", "azcopy sync", "只传差异的同步命令，把源和目标的变化对齐。", "「每天把本地文件夹的变化同步到 blob」→ azcopy sync，不是 copy。"],
+["tl", "Azure Import/Export", "把自己的硬盘寄到 Azure datacenter 导入或导出数据。", "用自己的盘；Data Box 是微软寄设备。"],
+["tl", "Azure Data Box", "微软寄来加密设备，拷完寄回，适合几十 TB 以上、网络传不动的 offline migration。", "数据量大且带宽有限 → Data Box。"]
+];
+
+const KEY = "az104-ch2-known-v1";
+let known = new Set();
+try {
+  const v2 = localStorage.getItem(KEY);
+  if (v2) known = new Set(JSON.parse(v2));
+} catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...known])); } catch(e) {} };
+
+const ALL = CARDS.map((c, i) => ({ id: i + 1, g: c[0], t: c[1], d: c[2], r: c[3] }));
+const gName = Object.fromEntries(GROUPS.map(g => [g[0], g[1]]));
+const state = { view: "card", group: "all", q: "", shuffle: false, onlyNew: false, idx: 0, flipped: false, order: null, hideBack: false };
+
+const esc = s => s.replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+const app = document.getElementById("app");
+
+function list() {
+  let a = ALL.filter(c => (state.group === "all" || c.g === state.group)
+    && (!state.onlyNew || !known.has(c.t))
+    && (!state.q || (c.t + c.d + c.r).toLowerCase().includes(state.q)));
+  if (state.shuffle && state.view === "card") {
+    if (!state.order) { state.order = ALL.map(c => c.id).sort(() => Math.random() - .5); }
+    const pos = new Map(state.order.map((id, i) => [id, i]));
+    a = a.slice().sort((x, y) => pos.get(x.id) - pos.get(y.id));
+  }
+  return a;
+}
+
+function renderStats() {
+  document.getElementById("stats").innerHTML =
+    `<span><b>${ALL.length}</b>张卡片</span><span><b>${GROUPS.length}</b>个主题</span><span><b>${ALL.filter(c => known.has(c.t)).length}</b>已掌握</span>`;
+}
+
+function renderChips() {
+  const chips = [["all", "全部", ALL.length]].concat(GROUPS.map(g => [g[0], g[1], ALL.filter(c => c.g === g[0]).length]));
+  document.getElementById("chips").innerHTML = chips.map(c =>
+    `<button type="button" class="chip" data-g="${c[0]}" aria-pressed="${state.group === c[0]}">${esc(c[1])} · ${c[2]}</button>`).join("");
+}
+
+function renderCard() {
+  const a = list();
+  if (!a.length) { app.innerHTML = `<p class="empty">没有符合条件的卡片。</p>`; return; }
+  if (state.idx >= a.length) state.idx = 0;
+  const c = a[state.idx];
+  const k = known.has(c.t);
+  app.innerHTML = `<div class="stage">
+    <div class="pos">第 ${state.idx + 1} / ${a.length} 张 ${k ? '<span class="known-tag">· 已掌握</span>' : ""}</div>
+    <button type="button" class="card ${state.flipped ? "flipped" : ""}" id="card" aria-label="${esc(c.t)}，点击翻面">
+      <div class="inner">
+        <div class="face front" aria-hidden="${state.flipped}">
+          <span class="grp">${esc(gName[c.g])}</span><span class="num">#${c.id}</span>
+          <h2>${esc(c.t)}</h2>
+          <span class="hint">点击或按空格翻面</span>
+        </div>
+        <div class="face back" aria-hidden="${!state.flipped}">
+          <h3>${esc(c.t)}</h3>
+          <span class="lbl def">定义 / 含义</span><p>${esc(c.d)}</p>
+          <span class="lbl rel">关联 / 陷阱</span><p>${esc(c.r)}</p>
+        </div>
+      </div>
+    </button>
+    <div class="ctrls">
+      <button type="button" class="btn" data-act="prev">← 上一张</button>
+      <button type="button" class="btn" data-act="again">再看看</button>
+      <button type="button" class="btn primary" data-act="know">${k ? "取消已掌握" : "已掌握 ✓"}</button>
+      <button type="button" class="btn" data-act="next">下一张 →</button>
+    </div>
+    <div class="kbd">键盘：空格 / Enter 翻面，← → 切换，K 标记已掌握</div>
+  </div>`;
+}
+
+function renderTable() {
+  const a = list();
+  if (!a.length) { app.innerHTML = `<p class="empty">没有符合条件的卡片。</p>`; return; }
+  const top = `<div class="row" style="justify-content:flex-end;margin-bottom:4px">
+    <button type="button" class="btn" id="hideBack" aria-pressed="${state.hideBack}">${state.hideBack ? "显示全部解释" : "遮住解释（自测）"}</button></div>`;
+  const body = GROUPS.filter(g => a.some(c => c.g === g[0])).map(g => {
+    const rows = a.filter(c => c.g === g[0]);
+    return `<h2 class="grouph">${esc(g[1])}<small>${esc(g[2])} · ${rows.length} 个</small></h2>
+    <table class="${state.hideBack ? "hide-back" : ""}"><thead><tr><th>名词</th><th>定义 / 含义</th><th>关联 / 陷阱</th></tr></thead><tbody>
+    ${rows.map(c => `<tr class="${known.has(c.t) ? "k" : ""}"><td class="term"><span class="n">#${c.id}</span>${esc(c.t)}</td><td class="def">${esc(c.d)}</td><td class="rel">${esc(c.r)}</td></tr>`).join("")}
+    </tbody></table>`;
+  }).join("");
+  app.innerHTML = top + body;
+}
+
+function render() {
+  document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === state.view));
+  document.getElementById("shuffle").setAttribute("aria-pressed", state.shuffle);
+  document.getElementById("onlyNew").setAttribute("aria-pressed", state.onlyNew);
+  renderStats(); renderChips();
+  state.view === "card" ? renderCard() : renderTable();
+}
+
+function step(d) {
+  const n = list().length; if (!n) return;
+  state.idx = (state.idx + d + n) % n; state.flipped = false; render();
+  const el = document.getElementById("card"); if (el) el.focus();
+}
+function toggleKnown() {
+  const a = list(); const c = a[state.idx]; if (!c) return;
+  const wasNew = !known.has(c.t);
+  wasNew ? known.add(c.t) : known.delete(c.t); save();
+  if (wasNew && !state.onlyNew) { step(1); } else { state.flipped = false; render(); }
+}
+
+document.addEventListener("click", e => {
+  const v = e.target.closest("[data-view]"); if (v) { state.view = v.dataset.view; render(); return; }
+  const ch = e.target.closest("[data-g]"); if (ch) { state.group = ch.dataset.g; state.idx = 0; state.flipped = false; render(); return; }
+  if (e.target.closest("#card")) { state.flipped = !state.flipped; document.getElementById("card").classList.toggle("flipped", state.flipped);
+    document.querySelector(".front").setAttribute("aria-hidden", state.flipped); document.querySelector(".back").setAttribute("aria-hidden", !state.flipped); return; }
+  const act = e.target.closest("[data-act]");
+  if (act) { const t = act.dataset.act;
+    if (t === "prev") step(-1); else if (t === "next" || t === "again") step(1); else if (t === "know") toggleKnown(); return; }
+  if (e.target.closest("#shuffle")) { state.shuffle = !state.shuffle; state.order = null; state.idx = 0; state.flipped = false; render(); return; }
+  if (e.target.closest("#onlyNew")) { state.onlyNew = !state.onlyNew; state.idx = 0; state.flipped = false; render(); return; }
+  if (e.target.closest("#hideBack")) { state.hideBack = !state.hideBack; render(); return; }
+  const cell = e.target.closest(".hide-back td.def, .hide-back td.rel"); if (cell) { cell.classList.toggle("show"); }
+});
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); state.idx = 0; state.flipped = false; render(); });
+document.addEventListener("keydown", e => {
+  if (state.view !== "card" || e.target.matches("input")) return;
+  if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  else if (e.key === "k" || e.key === "K") { toggleKnown(); }
+  else if ((e.key === " " || e.key === "Enter") && !e.target.closest("button")) { e.preventDefault(); document.getElementById("card")?.click(); }
+});
+render();
+}
+</script>
+</body>
+</html>
