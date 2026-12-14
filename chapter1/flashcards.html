@@ -97,6 +97,15 @@ footer{color:var(--muted);font-size:13px;padding:0 0 40px}
 </style>
 </head>
 <body>
+<style>
+.sitenav{background:#00352d;color:#e6f5c8;font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.4}
+.sitenav .sn-in{max-width:1180px;margin:0 auto;padding:6px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sitenav .sn-t{font-weight:700;margin-right:8px;color:#fff;white-space:nowrap}
+.sitenav a{color:#e6f5c8;text-decoration:none;padding:8px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+.sitenav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.sitenav a[aria-current="page"]{background:#e6f5c8;color:#00352d;font-weight:600}
+.sitenav a:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+</style><nav class="sitenav" aria-label="站点导航"><div class="sn-in"><span class="sn-t">AZ-104 第一章</span><a href="flows.html">流程图</a><a href="notes.html">学习笔记</a><a href="glossary.html">概念索引</a><a href="flashcards.html" aria-current="page">Flash cards</a></div></nav>
 <header>
   <div class="wrap">
     <h1>AZ-104 第一章 Flash Cards</h1>
@@ -119,7 +128,7 @@ footer{color:var(--muted);font-size:13px;padding:0 0 40px}
   </div>
 </div>
 <main><div class="wrap" id="app"></div></main>
-<footer><div class="wrap"><a href="notes.html" style="color:inherit">← 回到第一章笔记</a> · <a href="flows.html" style="color:inherit">流程图</a> · 内容来自「AZ-104 Preparation Guide」第一章笔记和 Ep2–Ep6 视频脑图，并对照 Microsoft Learn 修正了视频里的错误说法。掌握状态只保存在这个浏览器里。</div></footer>
+<footer><div class="wrap">内容来自「AZ-104 Preparation Guide」第一章笔记和 Ep2–Ep6 视频脑图，并对照 Microsoft Learn 修正了视频里的错误说法。掌握状态只保存在这个浏览器里。</div></footer>
 
 <script>
 {

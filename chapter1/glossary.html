@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>AZ-104 第一章概念索引</title>
+<meta name="claude:search" content="AZ-104 chapter 1 study notes, identity and governance: Entra ID, users, groups, licenses, SSPR, RBAC, management groups, Azure Policy, locks, tags, Cost Management, with hover definitions for every concept">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#00463c; --lime:#e6f5c8; --coral:#ff6f59;
+  --bg:#f6f8f4; --surface:#ffffff; --ink:#14211e; --muted:#55645f; --line:#d9e2dc; --soft:#eef3ee;
+  --term:#00664f; --term-line:#7fb7a5; --tip-bg:#ffffff; --shadow:0 12px 32px rgba(0,40,30,.18);
+  --d-edge:#8aa39a; --d-a:#00664f; --d-b:#d9573f; --d-tint:#eef3ee;
+}
+[data-theme="dark"]{
+  --bg:#0d1513; --surface:#15211e; --ink:#e8efe9; --muted:#9db0a8; --line:#2a3a35; --soft:#1c2a26;
+  --term:#b9e48a; --term-line:#5f8a6f; --tip-bg:#1b2925; --shadow:0 12px 32px rgba(0,0,0,.55);
+  --d-edge:#6f8780; --d-a:#9fd6b0; --d-b:#ff8f7c; --d-tint:#1c2a26;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    --bg:#0d1513; --surface:#15211e; --ink:#e8efe9; --muted:#9db0a8; --line:#2a3a35; --soft:#1c2a26;
+    --term:#b9e48a; --term-line:#5f8a6f; --tip-bg:#1b2925; --shadow:0 12px 32px rgba(0,0,0,.55);
+    --d-edge:#6f8780; --d-a:#9fd6b0; --d-b:#ff8f7c; --d-tint:#1c2a26;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+header{background:var(--brand);color:#fff;padding:30px 20px 24px}
+header .in{max-width:1180px;margin:0 auto}
+header h1{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:clamp(26px,5vw,40px);margin:0 0 6px;line-height:1.2}
+header p{margin:0;color:var(--lime);max-width:760px}
+header a{color:#fff}
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1180px;margin:0 auto;padding:8px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;color:var(--ink)}
+.btn[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.bar .info{color:var(--muted);font-size:14px;margin-left:auto}
+.layout{max-width:1180px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px}
+nav.toc{position:sticky;top:70px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;padding:20px 0;font-size:14px}
+nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:5px 8px;border-radius:6px;line-height:1.4}
+nav.toc a:hover{background:var(--soft);color:var(--ink)}
+nav.toc a.l2{color:var(--ink);font-weight:600;margin-top:10px}
+nav.toc a.l3{padding-left:20px}
+main{padding:10px 0 80px;min-width:0}
+main h2{font-family:"Inter Tight",sans-serif;font-size:26px;margin:44px 0 10px;padding-top:6px;border-top:3px solid var(--brand)}
+main h3{font-family:"Inter Tight",sans-serif;font-size:20px;margin:30px 0 8px;padding-left:10px;border-left:4px solid var(--coral)}
+main p{margin:10px 0}
+main ul,main ol{padding-left:22px;margin:8px 0}
+main li{margin:4px 0}
+main strong{color:var(--ink);font-weight:600}
+main a{color:var(--term)}
+main code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:5px;word-break:break-all}
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;background:var(--surface);border:1px solid var(--line);font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--soft);font-weight:600}
+figure.diagram{margin:18px 0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+figure.diagram svg{width:100%;height:auto;display:block;font-family:Inter,"PingFang SC",sans-serif}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+/* hover terms */
+.term{color:inherit;border-bottom:1.5px dotted var(--term-line);cursor:help;border-radius:2px}
+.term:hover,.term.on{background:var(--soft);color:var(--term);border-bottom-style:solid}
+#tip{position:fixed;z-index:50;max-width:min(420px,calc(100vw - 24px));background:var(--tip-bg);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:10px;box-shadow:var(--shadow);padding:12px 14px;font-size:14px;line-height:1.6;display:none}
+#tip.show{display:block}
+#tip .g{font-size:12px;color:var(--muted)}
+#tip h4{font-family:"Inter Tight",sans-serif;font-size:17px;margin:2px 0 8px}
+#tip .lbl{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:5px;margin:2px 0 3px}
+#tip .lbl.d{background:var(--lime);color:#00463c}
+#tip .lbl.r{background:var(--coral);color:#fff;margin-top:8px}
+#tip p{margin:0}
+/* flow refs */
+.flowrefs{margin-left:6px;white-space:normal}
+.fref{display:inline-block;font-size:11.5px;line-height:1.5;padding:0 6px;margin:0 3px 0 0;border-radius:999px;background:var(--lime);color:#00463c !important;text-decoration:none;font-weight:600;vertical-align:1px}
+.fref:hover{background:var(--coral);color:#fff !important}
+:target{background:color-mix(in srgb,var(--coral) 16%,transparent);outline:2px solid var(--coral);outline-offset:3px;border-radius:4px;scroll-margin-top:80px}
+li:target,p:target,tr:target{animation:flash 1.6s ease-out 1}
+@keyframes flash{from{background:color-mix(in srgb,var(--coral) 45%,transparent)}}
+@media (prefers-reduced-motion: reduce){li:target,p:target,tr:target{animation:none}}
+/* glossary */
+.gloss h3{border-left-color:var(--brand)}
+.gloss .terms{display:flex;flex-wrap:wrap;gap:8px 14px;margin:6px 0 4px}
+.gloss .terms .term{font-weight:500}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  nav.toc{display:none}
+}
+</style>
+</head>
+<body>
+<style>
+.sitenav{background:#00352d;color:#e6f5c8;font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.4}
+.sitenav .sn-in{max-width:1180px;margin:0 auto;padding:6px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sitenav .sn-t{font-weight:700;margin-right:8px;color:#fff;white-space:nowrap}
+.sitenav a{color:#e6f5c8;text-decoration:none;padding:8px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+.sitenav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.sitenav a[aria-current="page"]{background:#e6f5c8;color:#00352d;font-weight:600}
+.sitenav a:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+</style><nav class="sitenav" aria-label="站点导航"><div class="sn-in"><span class="sn-t">AZ-104 第一章</span><a href="flows.html">流程图</a><a href="notes.html">学习笔记</a><a href="glossary.html" aria-current="page">概念索引</a><a href="flashcards.html">Flash cards</a></div></nav>
+<header><div class="in">
+  <h1>第一章概念索引</h1>
+  <p>flash cards 里的全部 149 个概念，按关联顺序分成 11 组。鼠标停在名词上（手机上点一下）查看定义和陷阱。</p>
+</div></header>
+<div class="bar"><div class="in">
+  <span class="info" id="info"></span>
+</div></div>
+<div class="layout">
+  <nav class="toc" aria-label="目录"><a class="l3" href="#g-id">① 身份基础</a><a class="l3" href="#g-hy">② Hybrid identity</a><a class="l3" href="#g-us">③ Users 与外部身份</a><a class="l3" href="#g-gr">④ Groups 与 AU</a><a class="l3" href="#g-li">⑤ Licenses 与高级功能</a><a class="l3" href="#g-ss">⑥ SSPR</a><a class="l3" href="#g-rb">⑦ Azure RBAC</a><a class="l3" href="#g-hi">⑧ Hierarchy 与物理架构</a><a class="l3" href="#g-po">⑨ Azure Policy</a><a class="l3" href="#g-lt">⑩ Locks 与 Tags</a><a class="l3" href="#g-co">⑪ Cost Management</a></nav>
+  <main id="content">
+<section class="gloss" id="glossary"><div id="glist"></div></section>
+  </main>
+</div>
+<div id="tip" role="tooltip"></div>
+<script>
+{
+const DATA = {"groups": [["id", "① 身份基础", "谁是谁"], ["hy", "② Hybrid identity", "本地 AD 和云的关系"], ["us", "③ Users 与外部身份", "账户本身"], ["gr", "④ Groups 与 AU", "把账户组织起来"], ["li", "⑤ Licenses 与高级功能", "功能靠 license 解锁"], ["ss", "⑥ SSPR", "用户自助重置"], ["rb", "⑦ Azure RBAC", "能做什么"], ["hi", "⑧ Hierarchy 与物理架构", "在哪里管"], ["po", "⑨ Azure Policy", "资源必须长什么样"], ["lt", "⑩ Locks 与 Tags", "防误删和打标签"], ["co", "⑪ Cost Management", "花多少钱"]], "cards": [["id", "Microsoft Entra ID", "微软的云端 identity and access management（IAM）服务，原名 Azure Active Directory（Azure AD）。负责 authentication，为 Azure、Microsoft 365 和成千上万的 SaaS app 提供统一身份。", "只是改名，功能没变；题目里看到 Azure AD 就等于 Entra ID。它管「你是谁」，Azure 资源上「你能做什么」由 Azure RBAC 管。"], ["id", "Tenant", "一个组织在 Entra ID 里的专属实例，有唯一的 Tenant ID，也就是一个 directory。注册 Azure 或 Microsoft 365 时自动创建。", "一个 tenant 可以关联多个 subscription，但一个 subscription 同一时间只信任一个 tenant。"], ["id", "Authentication（AuthN）", "验证「你是谁」：用 password、MFA 等方式证明身份。由 Entra ID 完成。", "和 Authorization 成对出现，先 AuthN 后 AuthZ。B2B 场景里 guest 的 AuthN 在对方的 identity provider 完成。"], ["id", "Authorization（AuthZ）", "决定「你能做什么」：已认证的身份对哪些资源有哪些权限。Azure 资源上由 Azure RBAC 实现。", "记忆：AuthN = 门卫查证件，AuthZ = 门禁卡能刷哪几扇门。"], ["id", "Security principal", "可以被授予权限的身份对象：user、group、service principal、managed identity。", "就是 RBAC role assignment 里的「who」。device 也是 Entra 对象，但不能拿来做 Azure RBAC 授权。"], ["id", "App registration", "在 Entra ID 里注册一个应用的全局定义（application object），记录 client ID、redirect URI、secret/certificate、API permissions。", "一个 app registration 在每个用它的 tenant 里会对应一个 service principal：定义 vs 实例。"], ["id", "Service principal", "应用在某个 tenant 里的身份实例，让应用、脚本、自动化以「非人类身份」登录并访问资源。", "需要自己管理和轮换 secret 或 certificate；想免管理凭据就用 managed identity。"], ["id", "Managed identity", "Azure 自动创建和轮换凭据的特殊 service principal，Azure 资源（VM、App Service、Function 等）用它访问支持 Entra 认证的服务，代码里不存 secret。", "分 system-assigned 和 user-assigned 两种。Policy 的 Modify 和 DeployIfNotExists 做 remediation 时也要用 managed identity。"], ["id", "System-assigned managed identity", "直接在某个资源上开启的 identity，和资源 1:1 绑定，资源删除它也跟着删除。", "适合「只有这一个资源要用」的场景，不能共享给别的资源。"], ["id", "User-assigned managed identity", "作为独立 Azure 资源创建的 identity，可以分配给多个资源，生命周期独立于这些资源。", "适合多个资源共用同一组权限，或者需要提前授权再创建资源的场景。"], ["id", "Microsoft Entra joined device", "公司设备直接加入组织的 Entra ID，用组织账户登录 Windows，可以被 Intune 管理、被 Conditional Access 识别。", "对比 registered：joined = 公司设备，用公司账户登录；registered = 个人设备（BYOD）。另有 hybrid joined：同时加入本地 AD DS 和 Entra ID。"], ["id", "Microsoft Entra registered device", "个人设备（BYOD）在 Entra ID 里注册，用户用个人账户登录设备，再添加工作账户访问公司资源。", "设备不归组织所有，管理能力比 joined 弱。"], ["id", "Device settings", "Entra ID → Devices → Device settings：谁能把设备 join 到 Entra（All / Selected / None）、每人最多几台设备（默认 50，可改 100 或 Unlimited）、join / register 时要不要 MFA、Entra joined 设备上的额外 local administrators。", "设备上限只算 Entra joined 和 registered，不算 hybrid joined。用户加不了新设备 → 删旧设备或调高上限。"], ["id", "Initial domain", "创建 tenant 时自动分配的 <名字>.onmicrosoft.com 域名。", "不能删除也不能改名；可以添加 custom domain 并设为 primary。"], ["id", "Custom domain name", "把自己的域名（如 contoso.com）加到 tenant，用于 UPN 和邮箱。必须在 DNS 里添加 Entra 给的 TXT 或 MX record 完成 verify。", "没 verify 之前不能用作用户的登录后缀。考题常问：验证域名要加什么 record → TXT（或 MX）。"], ["id", "DNS TXT record", "DNS 里挂在域名上的一段任意文本，本身不改变任何流量走向。因为只有域名所有者能改 DNS，常用来证明「这个域名是我的」。", "Entra 验证 custom domain 的首选方式：把 Entra 给的 MS=msXXXXXXXX 加成 TXT record，再点 Verify。DNS 生效有延迟，立刻 Verify 失败是正常的。"], ["id", "DNS MX record", "Mail Exchanger 记录：告诉外界发往 @contoso.com 的邮件该送到哪台邮件服务器，带 priority，数字越小越优先。", "验证 custom domain 的备选方式（DNS 服务商不支持 TXT 时）：指向 Entra 给的 msXXXXXXXX.msv1.invalid 假地址，只用来证明所有权，不影响真实邮件投递。不是 CNAME，也不是 A record。"], ["id", "UPN（User Principal Name）", "用户的登录名，格式 user@domain，domain 必须是 tenant 里已验证的域名。", "和邮箱地址可以不同，但通常设成一样以减少混淆。"], ["id", "Microsoft Entra admin center", "Entra ID 的专用管理门户（entra.microsoft.com）。Azure portal 里也能管理 Entra ID。", "portal 页面里的一块块面板以前叫 blade，视频里常这么说。"], ["id", "Company branding", "自定义登录页面的 logo、背景图、提示文字等。", "需要 Entra ID P1/P2 或含相应权益的 Microsoft 365 license；Free 不支持。"], ["hy", "AD DS（Active Directory Domain Services）", "本地 Windows Server 的目录服务：域控制器（DC）存储对象，数据库文件是 ntds.dit，用 OU 分层，用 GPO 管理设备。", "和 Entra ID 不是同一个东西：AD DS 是本地、分层、基于 Kerberos/LDAP；Entra ID 是云端、扁平、基于 web 协议。"], ["hy", "Domain join", "把 Windows 电脑或 server 加入 AD 域：在 AD 里有 computer account，可以用域账号登录（Kerberos/NTLM），接受 GPO 管理，访问内网共享资源。", "Entra ID 本身不支持传统 domain join，云端对应的是 Entra joined / registered / hybrid joined。Azure VM 需要 domain join、Kerberos、LDAP 又不想自己维护 DC → Microsoft Entra Domain Services。"], ["hy", "Kerberos / NTLM", "AD DS 使用的认证协议，适合局域网内 Windows 登录和传统应用。", "Entra ID 本身不提供 Kerberos/NTLM；老应用要用这些协议 → Microsoft Entra Domain Services。"], ["hy", "LDAP", "查询和修改目录对象的传统协议，AD DS 用它。", "Entra ID 用 REST API（Microsoft Graph）查询，不是 LDAP。"], ["hy", "OIDC / OAuth 2.0 / SAML / WS-Federation", "Entra ID 使用的现代 web 身份协议：OIDC 做登录，OAuth 2.0 做授权委派，SAML 和 WS-Fed 做企业 SSO。", "记忆：本地 = Kerberos + LDAP；云端 = OIDC/OAuth + REST。"], ["hy", "Microsoft Graph", "微软统一的 REST API 入口，用来读写 Entra ID 的 user、group 等对象，以及 Microsoft 365 数据。", "取代了旧的 Azure AD Graph；考试里只要知道 Entra ID 通过 REST/Graph 访问。"], ["hy", "GPO（Group Policy Object）", "AD DS 用来批量配置 Windows 设备和用户设置的策略对象。", "Entra ID 没有 GPO，对应的云端做法是 Intune。不要和 Azure Policy 混淆：Azure Policy 管的是 Azure 资源。"], ["hy", "SID 和 access token", "SID 是 AD DS 里每个安全对象的唯一标识；用户登录后获得包含自己和所属组 SID 的 access token，访问资源时拿 token 去比对。", "Entra ID 发的是基于 OIDC/OAuth 的 token（JWT），不是 Windows 的 SID token。"], ["hy", "ACL / ACE", "ACL 是挂在资源上的访问控制列表，由多条 ACE（每条写明某个 SID 允许或拒绝什么）组成。", "视频用它解释本地授权：token 里的 SID 和 ACL 里的 ACE 匹配才放行。"], ["hy", "Microsoft Entra Connect Sync", "装在本地 Windows Server 上的同步引擎，把 AD DS 的 user、group 等同步到 Entra ID，实现 hybrid identity。支持 password hash sync、pass-through authentication、federation、password writeback。", "同步过来的用户 source of authority 在本地：要改名字等属性就去 AD DS 改，不能在云端直接改。"], ["hy", "Microsoft Entra Cloud Sync", "轻量版同步方案：本地只装 provisioning agent，配置放在云端，可以多 agent 高可用，支持多个互不连通的 forest。", "新部署优先考虑 Cloud Sync；功能还没完全覆盖 Connect Sync，复杂场景仍用 Connect Sync。"], ["hy", "Password hash synchronization（PHS）", "把本地密码 hash 的 hash 同步到 Entra ID，用户在云端直接认证。", "最简单，本地 AD 宕机也能登录云端。另外两种是 PTA（云端把验证请求转给本地 agent）和 federation（AD FS）。"], ["hy", "Pass-through authentication（PTA）与 Federation", "PTA：密码不上云，云端把登录请求转给本地 agent 实时验证。Federation：把认证完全交给本地 AD FS 等 federation 服务。", "PTA 和 federation 都依赖本地组件在线；要求密码绝不离开本地时考虑它们。"], ["hy", "Microsoft Entra Domain Services", "微软托管的域服务，提供 domain join、Kerberos/NTLM、LDAP、Group Policy，不用自己维护 DC。", "用于把依赖传统协议的老应用搬上云（lift-and-shift）。它不是 Entra ID 本身，也不是把本地 AD 搬上云。"], ["us", "Member user", "组织内部用户，userType = Member，默认对目录有较多读取权限。", "可以在云端直接创建（cloud-only），也可以从 AD DS 同步（synced）。"], ["us", "Guest user", "被邀请进来的外部用户，userType = Guest，默认目录权限受限。", "Guest 也能被分配 Azure RBAC role，访问你的资源。"], ["us", "Cloud-only vs synced identity", "cloud-only：直接在 Entra ID 创建和管理。synced：由 Entra Connect / Cloud Sync 从 AD DS 同步，在本地管理。", "题目说「无法在 portal 修改某用户属性」→ 多半是 synced 用户，要回本地改。"], ["us", "B2B collaboration", "邀请外部用户以 guest 身份访问你的 app 和资源。对方用自己的身份登录：authentication 在对方那边，authorization 在你这边。", "guest 可用对方的 Entra 账户、Microsoft account、Google 等登录；这仍然是 B2B，不是 B2C（视频说成 B2C 是错的）。"], ["us", "Email one-time passcode", "guest 没有可用的 identity provider 时，用发到邮箱的一次性验证码登录。", "B2B 的兜底登录方式。"], ["us", "External ID / B2C（CIAM）", "面向消费者（customer）的身份方案，让你的 app 给外部顾客注册登录。", "和 B2B 区分：B2B = 合作伙伴协作，进的是你的 workforce tenant；B2C/External ID for customers = 你的 app 的顾客。"], ["us", "External collaboration settings", "控制谁可以邀请 guest、guest 默认权限多大、允许或阻止哪些 domain。", "题目问「只允许邀请某合作公司」→ 在这里设置 allow list。"], ["us", "Bulk operations", "用 CSV 模板批量 create、invite、delete 用户或下载用户列表。", "PowerShell 和 Graph 也能批量处理；portal 的 bulk 操作要先下载模板。"], ["us", "Deleted users（soft delete）", "删除的用户先进入 Deleted users，30 天内可以 restore，之后永久删除。", "Microsoft 365 group 删除后同样有 30 天恢复期；security group 删除后不能恢复。"], ["us", "Block sign-in", "把用户的 Account enabled 设为 No：马上不能登录，但账号、license、group membership、数据都保留。", "离职交接、临时停用用 block sign-in；delete 会进 Deleted users，30 天后永久删除。"], ["gr", "Security group", "用来统一授予权限：Azure RBAC、app 访问、license 分配等。成员可以是 user、device、service principal、其他 group。", "考题问「授权资源访问」默认选 security group。"], ["gr", "Microsoft 365 group", "用于协作，自带共享邮箱、日历、SharePoint、Teams 等资源。成员只能是 user（含 guest）。", "不只是 distribution list（视频说法不准确）；不能嵌套其他 group，也不含 device。"], ["gr", "Membership type: Assigned", "由管理员或 owner 手动添加、移除成员。", "最直接；成员不会随属性变化自动调整。"], ["gr", "Dynamic user group", "按用户属性规则自动维护成员，例如 (user.department -eq \"Sales\")。属性变化，成员自动加入或移出。", "需要 Entra ID P1；不能手动加人；一个 group 的规则只能针对 user 或只能针对 device。"], ["gr", "Dynamic device group", "按设备属性（如 device.deviceOSType）自动维护成员的 security group。", "只能是 security group，Microsoft 365 group 不能放 device。同样需要 P1。"], ["gr", "Dynamic membership rule", "动态组的表达式，格式 属性 运算符 值，如 user.country -eq \"Canada\"，可用 -and / -or 组合。", "改规则后需要时间重新计算成员；规则写错会导致成员清空。"], ["gr", "Group owner", "可以管理 group 成员和设置的用户，不一定是管理员。", "常用于把组的日常维护交给业务部门。"], ["gr", "Nested group", "group 里包含另一个 group。security group 支持嵌套。", "很多场景不支持嵌套成员继承：如 group-based licensing、部分 SaaS app；Microsoft 365 group 不能嵌套。"], ["gr", "Role-assignable group", "创建时打开「Microsoft Entra roles can be assigned to the group」，之后可以把 Entra role 分配给这个 group。", "只能在创建时开启，之后不能改；不能是 dynamic group；需要 P1。"], ["gr", "Administrative unit（AU）", "Entra ID 里的管理范围容器，把 user、group、device 放进去，再把 Entra role 限定在这个 AU 上，实现「只管某部门」的委派。", "作用于 Entra 目录对象，不是 Azure 资源（Azure 资源的范围是 management group / subscription / resource group）。AU 管理员需要 P1。"], ["gr", "Access reviews", "定期让 owner 或用户本人确认某人是否还需要 group 成员资格、app 访问或 role。", "需要 P2（或 Entra ID Governance）。和 PIM 不是同一个功能：PIM 管特权的即时激活，access review 管定期复核。"], ["gr", "Group expiration policy", "给 Microsoft 365 group 设有效期，owner 到期前要 renew，不续就被 soft-delete，30 天内可 restore。需要 P1。", "只对 Microsoft 365 group 生效，不管 security group。同类的 naming policy（加前后缀、屏蔽词）也只管 Microsoft 365 group，也要 P1。"], ["gr", "Group naming policy", "给用户创建的 Microsoft 365 group 名字强制加 prefix / suffix（可用属性如 department），并屏蔽指定词。需要 P1。", "管理员不受 blocked words 限制。另外 Groups → General 里可以直接禁止普通用户创建 security group 或 Microsoft 365 group。"], ["li", "Microsoft Entra ID Free", "随 Azure / Microsoft 365 订阅免费提供：user 和 group 管理、B2B 协作、built-in Entra role、security defaults、cloud user 自己修改 password（change，不是 reset）、Entra Connect 同步。", "Free 不包含 Conditional Access、dynamic group、group-based licensing、SSPR。"], ["li", "Microsoft Entra ID P1", "在 Free 基础上加：Conditional Access、dynamic group、group-based licensing、cloud user SSPR、SSPR + password writeback、company branding、custom Entra role、AU 管理员等。", "「要按条件要求 MFA」「要动态组」「忘记密码自助 reset」→ 至少 P1。含在 Microsoft 365 E3、Business Premium 里。"], ["li", "Microsoft Entra ID P2", "在 P1 基础上加：Privileged Identity Management（PIM）、ID Protection（风险检测）、access reviews、entitlement management。", "「just-in-time 特权」「基于风险的登录策略」→ 选 P2。含在 Microsoft 365 E5 里。"], ["li", "Entitlement management", "用 access package 把 group、app、SharePoint 站点等访问打包，用户自助申请，经审批后获得，到期自动回收，也适合给外部用户。", "需要 P2（或 ID Governance）。和 access reviews 搭配：一个负责发放，一个负责定期复核。"], ["li", "Microsoft 365 E3 / E5", "面向大企业的套餐：Microsoft 365 E3 = Office 365 E3 + EMS E3 + Windows Enterprise E3；E5 同理，安全和合规功能更强。", "口诀：E3 → Entra ID P1，E5 → P2。注意 Office 365 E3 ≠ Microsoft 365 E3：Office 365 只有 Entra ID Free 级别。"], ["li", "Microsoft 365 Business Premium", "面向中小企业（最多 300 user）的套餐：Business Standard 全部 + Intune、Defender for Business、Defender for Office 365 Plan 1 等安全功能。", "带 Entra ID P1。Business Basic / Standard 只有 Free 级别（Standard 另含 cloud user SSPR）。"], ["li", "EMS（Enterprise Mobility + Security）E3 / E5", "只买安全和设备管理、不含 Office 的套餐：Entra ID + Intune + Azure Information Protection；E5 再加 Defender for Identity、Defender for Cloud Apps。", "EMS E3 → P1，EMS E5 → P2。Microsoft 365 E3 / E5 里就包含 EMS E3 / E5。"], ["li", "Microsoft Intune", "微软的设备和 app 管理服务（MDM / MAM）：给公司和个人设备下发配置、合规策略、部署 app。", "Entra ID 不做设备配置；Entra joined 设备通常配合 Intune 管理，相当于云端版 GPO。包含在 EMS、Microsoft 365 E3 / E5、Business Premium 里。"], ["li", "Microsoft Entra Suite", "面向 workforce access 的 add-on，前提是有 P1：打包 Private Access、Internet Access、ID Governance、ID Protection、Verified ID 五个产品。", "不是比 P2 更高的一档，而是 add-on。AZ-104 只需知道它的定位和前提。"], ["li", "Microsoft Entra ID Governance", "身份治理 add-on，前提是 P1 或 P2：包含 P2 里的 PIM、access reviews、entitlement management，再加 lifecycle workflows 等高级治理功能。", "也是 add-on，不是第四档。题目问「定期复核访问、入职离职自动化」时会出现。"], ["li", "Security defaults", "Free 层的一组预设安全设置：所有用户注册 MFA、管理员必须 MFA、阻止旧式认证等。", "和 Conditional Access 二选一：启用自定义 Conditional Access 前要关掉 security defaults。"], ["li", "Conditional Access", "if-then 访问策略：根据 user/group、location、device、app、risk 等条件，决定允许、阻止或要求 MFA 等控制。", "需要 P1；基于 risk 的条件需要 P2。"], ["li", "MFA（Multifactor authentication）", "登录时除了密码还要第二种验证：Authenticator app、短信、电话、FIDO2 key 等。", "可通过 security defaults（免费）或 Conditional Access（P1）强制。"], ["li", "Privileged Identity Management（PIM）", "让特权 role 变成 eligible，需要时再 just-in-time 激活，可设时限、审批、MFA 和审计。Entra role 和 Azure role 都适用。", "需要 P2。配合 least privilege：平时没有特权，用时才有。"], ["li", "Identity Protection", "检测并处理身份风险：user risk（账户可能已泄露）和 sign-in risk（这次登录可疑），可以自动要求 MFA 或改密码。", "需要 P2。"], ["li", "Usage location", "用户所在国家或地区属性。分配 license 前必须设置，因为部分服务按国家提供。", "题目：给用户分配 license 失败 → 先检查 usage location。"], ["li", "Group-based licensing", "把 license 分配给 group，成员自动获得，离开 group 自动回收。", "需要 P1（或含它的 Microsoft 365 plan）；不支持 nested group 的成员继承。"], ["ss", "SSPR（Self-service password reset）", "用户忘记密码或账户被锁时，自己通过已注册的验证方式重置密码，不用找 helpdesk。", "和 password change 不同：change 是知道旧密码时修改（Free 就有）；reset 是忘了密码。cloud user 的 SSPR 需要相应 license，hybrid 写回需要 P1。"], ["ss", "SSPR 启用范围：None / Selected / All", "None = 不启用；Selected = 只对指定 group 启用（常用于试点）；All = 对所有用户启用。", "这个设置只作用于普通用户；管理员账户始终启用 SSPR，并有更严格的策略。"], ["ss", "Number of methods required", "重置时需要通过 1 种还是 2 种验证方式。", "选 2 更安全。可用方式：Authenticator 通知或验证码、email、mobile phone、office phone、security questions。"], ["ss", "Security questions", "SSPR 的一种验证方式：注册时回答 3–5 个问题，重置时回答 3–5 个；可以自定义最多 20 个问题。", "管理员不能用 security questions。微软计划在 2027 年 3 月淘汰这一方式。"], ["ss", "Administrator SSPR policy", "管理员角色的 SSPR 默认开启，使用 two-gate policy（必须两种方式），不能用 security questions。", "你在 portal 里关掉 SSPR，管理员依然可以用。"], ["ss", "Registration", "用户首次登录时被要求注册 SSPR 验证方式，并按设定天数定期重新确认。", "没注册的用户到需要重置时才发现用不了，所以要强制注册。"], ["ss", "Password writeback", "把用户在云端 reset 的密码写回本地 AD DS，保持两边一致。", "需要 Entra Connect Sync 或 Cloud Sync，以及 P1。hybrid 场景考 SSPR 必考它。"], ["ss", "SSPR Notifications", "两个开关：Notify users on password resets（用户自己重置后收到通知）、Notify all admins when other admins reset their password（管理员重置时通知所有 Global Administrator）。", "用来发现账号被盗用后有人偷偷改密码。"], ["rb", "Azure RBAC（role-based access control）", "Azure 资源的授权系统：决定哪个 security principal 在哪个 scope 上能执行哪些操作。", "只管 Azure 资源（ARM 层）；Entra 目录对象的权限由 Microsoft Entra roles 管。"], ["rb", "Role assignment", "RBAC 的核心公式：Who（security principal）+ What（role definition）+ Where（scope）。", "权限是累加的：多个 role assignment 的权限取并集。"], ["rb", "Scope", "role assignment 生效的范围：management group → subscription → resource group → resource，四层。", "在上层分配的权限会向下继承；越窄越符合 least privilege。"], ["rb", "Role definition", "一组权限的集合，用 JSON 描述：Actions、NotActions、DataActions、NotDataActions、AssignableScopes。", "built-in role 由微软维护；不够用时写 custom role。"], ["rb", "Actions / NotActions", "Actions：允许的 control plane（管理面）操作，例如 Microsoft.Compute/virtualMachines/*。NotActions：从 Actions 里减掉的操作。", "NotActions 不是 deny！只是「不包含」。如果另一个 role 给了这个权限，用户仍然有（视频说 NotActions 覆盖一切是错的）。"], ["rb", "DataActions / NotDataActions", "作用于 data plane（数据面）的操作，如读取 blob 内容、queue 消息。", "Owner、Contributor 默认不含 DataActions，所以能管 storage account 不代表能读 blob 数据。"], ["rb", "AssignableScopes", "custom role 可以被分配到哪些 scope（management group、subscription、resource group）。", "custom role 必填；决定了这个 role 在哪里可见、可用。"], ["rb", "Owner", "完全控制资源，并且可以给别人分配 role。", "最高的 built-in role；能分配 role 的不只是 Owner，User Access Administrator 和 RBAC Administrator 也可以。"], ["rb", "Contributor", "可以创建和管理所有资源，但不能分配 role，也不能管理 Azure Blueprints 分配等。", "典型陷阱：Contributor 不能给别人授权。"], ["rb", "Reader", "只能查看资源，不能修改。", "查看不等于读数据：Reader 看不到 storage account key，也不能读 blob 内容。"], ["rb", "User Access Administrator", "只管理用户对 Azure 资源的访问（分配 role），不能管理资源本身。", "Owner = Contributor + 分配权限；UAA = 只有分配权限。另有 Role Based Access Control Administrator，可以加条件限制能分配哪些 role。"], ["rb", "Custom role", "内置 role 不满足时自己定义的 role，通常从现有 role 复制再修改 JSON。", "每个 tenant 最多 5000 个 custom role；必须设置 AssignableScopes。"], ["rb", "Deny assignment", "明确拒绝某些操作，优先级高于 role assignment。", "你不能直接创建 deny assignment，只能由 Azure 托管功能创建（如 managed applications、deployment stacks）。"], ["rb", "Check access", "资源的 Access control (IAM) → Check access：选一个 user / group / service principal / managed identity，看到它在这个 scope 上的全部 role assignment（包括继承来的）和 deny assignment。", "考纲叫 interpret access assignments。Role assignments 列表里 Scope 一栏区分 This resource 和 Inherited；继承来的要回到原 scope 才能删。"], ["rb", "Azure role vs Microsoft Entra role", "Azure role（Owner、Contributor…）管 Azure 资源，scope 是 MG/subscription/RG/resource。Entra role（Global Administrator、User Administrator…）管目录对象，scope 是 tenant 或 AU。", "两套系统彼此独立：Global Administrator 默认没有 Azure 资源权限（视频说默认有是错的）。"], ["rb", "Global Administrator", "Entra ID 里权限最高的 role，管理目录的一切设置。", "可以通过 Elevate access 临时获得所有 subscription 的管理权限，但默认没有。"], ["rb", "Elevate access", "Global Administrator 打开「Access management for Azure resources」后，在 root scope（/）获得 User Access Administrator，可以给自己分配任何 subscription 的权限。", "用于接管失联的 subscription；用完应立即关闭。"], ["rb", "Least privilege", "只授予完成工作所需的最小权限、最小范围、最短时间。", "落地手段：窄 scope、built-in 精细 role、PIM just-in-time、定期 access review。"], ["rb", "Break-glass account（emergency access account）", "不受常规 Conditional Access 和 MFA 设备依赖影响的紧急管理员账户，用于所有管理员都被锁在外面时恢复访问。", "通常建 2 个，cloud-only，监控其登录，凭据离线保管。"], ["hi", "Azure Resource Manager（ARM）", "Azure 的统一部署和管理层：portal、CLI、PowerShell、REST、ARM template 的请求都经过 ARM，再由它执行 RBAC、Policy、Locks 检查。", "RBAC、Policy、Locks 都在 ARM 层生效，所以只管控制面操作。"], ["hi", "Management group", "subscription 之上的管理容器，用来统一施加 RBAC 和 Policy，管理多个 subscription。", "最多 6 层（不含 root 和 subscription 层），一个 directory 最多 10,000 个 management group。视频说的「7 层」不准确。"], ["hi", "Root management group", "每个 tenant 自带的最顶层 management group（Tenant Root Group），所有 MG 和 subscription 最终都在它下面。", "不能删除和移动，但可以改显示名称。在它上面分配的 policy/role 作用于全部 subscription。"], ["hi", "Hierarchy settings", "Root management group 上的设置：改新 subscription 默认进哪个 management group（默认是 Root），以及要求创建 management group 必须有授权。", "移动 subscription / MG：对被移对象要有 Owner 级权限，对目标 parent 和当前 parent 都要有 MG write（当前 parent 是 Root 时不用）。层级变化最多 30 分钟生效。"], ["hi", "Subscription", "Azure 的计费边界和访问控制边界：资源都创建在某个 subscription 里，账单按 subscription 出。", "一个 subscription 只属于一个 management group，权限从 MG 继承下来；subscription 本身不会被「继承」到别的 MG。"], ["hi", "Subscription 类型", "Free（试用额度）、Pay-As-You-Go（按量付费）、Enterprise Agreement（EA，企业协议）、CSP（通过合作伙伴购买）等。", "类型影响计费方式和 cost 数据更新延迟。"], ["hi", "Resource group（RG）", "资源的逻辑容器，最好按生命周期把一起创建、一起删除的资源放在一起。", "每个资源只能属于一个 RG；RG 有 region（存元数据），但里面的资源可以在别的 region；删除 RG 会删除其中所有资源；RG 不能嵌套。"], ["hi", "Resource provider", "提供某类资源的服务，如 Microsoft.Compute、Microsoft.Network、Microsoft.Storage。subscription 要先 register 对应 provider 才能部署这类资源。", "报错 “subscription is not registered to use namespace” → 去 subscription 的 Resource providers 里 Register。资源 move 到别的 subscription，目标 subscription 也要先注册。"], ["hi", "Moving resources", "可以把资源移到另一个 RG 或 subscription，资源 ID 会变；移动时源和目标 RG 都会被锁定写操作。", "不是所有资源类型都支持移动；跨 region 移动要用 Azure Resource Mover 或重新部署。"], ["hi", "Azure Resource Mover", "把资源跨 region 移动的服务，帮你处理依赖关系和准备、开始、提交步骤。", "和「跨 RG/subscription 移动」区分：那个在资源的 Move 菜单里直接做。"], ["hi", "Region", "一个地理区域内一组低延迟互连的 datacenter，选择 region 决定数据位置和可用服务。", "不是每个 region 都提供每种服务或每种 VM size。"], ["hi", "Availability zone", "同一 region 内物理隔离的位置，各有独立的电力、冷却和网络，zone 之间往返延迟一般在 2 ms 以内。", "用来抵御 datacenter 级故障；不是所有 region 都有 zone。"], ["hi", "Fault domain / Update domain", "fault domain：共用电源和网络交换机的一组硬件；update domain：同时维护重启的一组机器。availability set 把 VM 分散在多个 fault/update domain 上。", "availability set 防机架级故障，availability zone 防 datacenter 级故障。"], ["hi", "Region pair", "同一地理区域内配对的两个 region（相距通常数百公里），平台更新错开进行，灾难时优先恢复其中一个。", "部分服务（如 GRS 存储）依赖 region pair 做异地复制。新 region 不一定有配对。"], ["hi", "Sovereign cloud", "与公共 Azure 物理和逻辑隔离的云，如 Azure Government（美国政府）和 Azure China（由世纪互联运营）。", "Azure Germany 已经关闭，视频里提到的是旧信息。"], ["hi", "Azure Stack Hub", "在自己的 datacenter 里运行 Azure 服务的 hybrid 方案，适合离线或数据必须留在本地的场景。", "属于 Azure Stack 产品家族；AZ-104 只需知道用途。"], ["hi", "Azure Lighthouse", "让服务商（MSP）从自己的 tenant 跨 tenant 管理客户的 Azure 资源，基于 delegated resource management。", "不需要在客户 tenant 里创建 guest 账户；和 B2B 是两种不同的跨组织方式。"], ["po", "Azure Policy", "在 ARM 层强制资源合规的服务：创建或更新资源时检查规则，并持续评估已有资源的合规状态。", "RBAC 管「谁能做」，Policy 管「做出来的资源必须长什么样」。Owner 也受 Policy 限制。"], ["po", "Policy definition", "一条规则的 JSON：if（条件，如 location 不在允许列表）then（effect，如 Deny）。", "内置很多 definition，如 Allowed locations、Allowed virtual machine size SKUs、Require a tag。"], ["po", "Initiative（policy set definition）", "把多个 policy definition 打包成一组，一起分配和看合规度。", "即使只有一条 policy，也建议放进 initiative，便于以后扩展。regulatory compliance 标准就是现成的 initiative。"], ["po", "Assignment", "把 definition 或 initiative 分配到某个 scope（MG、subscription、RG），可设置参数。", "分配后向下继承到子 scope 的所有资源。"], ["po", "Exclusion", "分配时排除某些子 scope，它们完全不被这个 assignment 评估。", "exclusion 是分配的一部分；exemption 是单独的对象。"], ["po", "Exemption", "对某个资源或 scope 豁免某个 assignment，类别分 Waiver（接受不合规）和 Mitigated（已用其他方式满足），可设过期时间。", "exemption 后资源显示为 Exempt，而不是 Non-compliant。"], ["po", "Effect: Deny", "阻止不合规的创建或更新请求，请求直接失败。", "已经存在的不合规资源不会被删除，只会标记为 Non-compliant。"], ["po", "Effect: Audit", "允许请求，但把不合规资源记录到 activity log 并标为 Non-compliant。", "默认 effect 并不是 audit，effect 由 definition 决定（很多内置 definition 把它做成参数）。视频说「默认 audit」不准确。"], ["po", "Effect: Append / Modify", "Append：在请求里追加字段（如加 IP 规则）。Modify：添加、替换、删除属性或 tag（如自动补 tag）。", "Modify 可以用 remediation task 修复已有资源，需要 managed identity；Append 不能 remediate。"], ["po", "Effect: AuditIfNotExists / DeployIfNotExists", "检查相关资源是否存在（如 VM 是否装了某扩展）。AINE 只审计；DINE 不存在时自动部署。", "DINE 需要 managed identity 和对应 RBAC 权限；对已有资源要建 remediation task。"], ["po", "Effect: Disabled", "暂时关闭这个 policy 的评估，不删除 assignment。", "常用于测试或排查问题。"], ["po", "enforcementMode", "Assignment 上的开关：Default 正常执行 effect；DoNotEnforce（portal 里叫 Disabled）仍然评估并出 compliance 报告，但不 deny、不 remediate。", "和 Effect: Disabled 不同：Effect Disabled 完全不评估；enforcementMode Disabled 评估但不执行，适合先看影响面。Effect 评估顺序：Disabled → Append / Modify → Deny → Audit → AuditIfNotExists。"], ["po", "Remediation task", "对已经存在的不合规资源执行 Modify 或 DeployIfNotExists 的修复操作。", "新建资源会自动处理；老资源必须手动或自动创建 remediation task。"], ["po", "Compliance evaluation 时机", "资源创建或更新时立即评估；新 assignment 生效后开始评估；之后每 24 小时自动全面评估一次；也可以手动触发 on-demand scan。", "刚分配完看不到合规结果是正常的，需要等待。"], ["po", "Regulatory compliance", "把 CIS、ISO 27001、NIST 等标准映射成内置 initiative，在 Defender for Cloud 和 Policy 里显示合规度。", "本质上还是 initiative。"], ["lt", "Resource lock", "在 subscription、RG 或资源上加的锁，防止误删或误改，对所有用户包括 Owner 生效。", "锁向下继承：锁在 RG 上，里面所有资源都受影响。只有 Owner 和 User Access Administrator（有 Microsoft.Authorization/locks/* 权限）能加或删锁。"], ["lt", "CanNotDelete（Delete lock）", "可以读和修改，但不能删除。", "最常用的防误删锁。"], ["lt", "ReadOnly lock", "只能读，不能修改也不能删除，相当于所有人都只有 Reader 权限。", "副作用大：例如 storage account 加 ReadOnly 后列出 key 的操作（POST）会失败；App Service 不能 scale。"], ["lt", "Lock vs RBAC vs Policy", "RBAC：谁能做；Policy：资源必须合规；Lock：不管是谁都不能删或改。", "题目问「防止任何人包括 Owner 误删」→ CanNotDelete lock。"], ["lt", "Tags", "附加在 subscription、RG、资源上的 name-value 对，用于分类、成本分摊、自动化。", "每个资源最多 50 个 tag；不是所有资源类型都支持 tag。"], ["lt", "Tag 继承", "tag 默认不会从 RG 继承到资源。", "要继承就用 Azure Policy（如 Inherit a tag from the resource group，Modify effect）；Cost Management 也可以开启 tag inheritance 只用于成本报表。"], ["lt", "Tag Contributor", "Built-in role：只能管理资源、RG、subscription 上的 tag，不能访问资源本身。", "让财务或运营人员打 tag 又不给 Contributor 时选它。"], ["co", "Cost Management", "Azure 内置的成本监控和优化工具：分析花费、设置预算、提醒、导出数据。", "cost 数据不是实时：EA/MCA 通常 8–24 小时，Pay-As-You-Go 最多 72 小时（视频说 5–15 分钟是错的）。"], ["co", "Cost analysis", "按 subscription、RG、服务、tag、region 等维度查看和分组实际与预测成本。", "用 tag 分组是成本分摊的常见做法，所以 tag 和 cost 一起考。"], ["co", "Budgets", "为某个 scope 设定一段时间内的预算金额，达到阈值时发送 alert 或触发 action group。", "budget 不会自动停止资源；要自动处理就让 action group 调用 Automation runbook 或 Logic App。"], ["co", "Cost alerts", "包括 budget alert、credit alert（EA 预付额度）、department spending quota alert、anomaly alert。", "alert 只通知，不会阻止花费。"], ["co", "Azure Advisor", "免费的个性化建议服务，五个类别：Reliability、Security、Performance、Cost、Operational Excellence。", "Cost 类别会建议关掉闲置 VM、调整 SKU、购买 reservation。"], ["co", "Reservations（Reserved instances）", "承诺 1 年或 3 年使用特定资源（如某型号 VM）换取大幅折扣。", "适合稳定、长期运行的工作负载；承诺的是具体资源类型和 region。"], ["co", "Savings plan for compute", "承诺每小时固定的 compute 花费金额（1 年或 3 年），换取折扣，可跨 VM 系列和 region 使用。", "比 reservation 灵活，折扣通常稍低。"], ["co", "Azure Hybrid Benefit", "用已有的 Windows Server 或 SQL Server license（带 Software Assurance）在 Azure 上抵扣 license 费用。", "只省 license 部分，compute 部分照付。"], ["co", "Pricing calculator / TCO calculator", "Pricing calculator：估算在 Azure 上部署某些服务每月多少钱。TCO calculator：比较本地 datacenter 和迁移到 Azure 的总拥有成本。", "题目问「迁移前比较本地和云的成本」→ TCO；「估算新方案的月费」→ Pricing calculator。"]], "aliases": {"1": ["Microsoft Entra ID", "Entra ID", "Azure AD", "Azure Active Directory"], "2": ["tenant", "tenants"], "3": ["authentication", "AuthN"], "4": ["authorization", "AuthZ"], "5": ["security principal", "security principals"], "6": ["app registration", "app registrations"], "7": ["service principal", "service principals"], "8": ["managed identity", "managed identities"], "9": ["system-assigned"], "10": ["user-assigned"], "11": ["Entra joined", "hybrid joined", "joined device"], "12": ["Entra registered", "registered device"], "14": ["initial domain", "onmicrosoft.com"], "15": ["custom domain", "custom domains"], "16": ["TXT record", "=TXT"], "17": ["MX record", "=MX"], "18": ["=UPN"], "19": ["Entra admin center"], "20": ["company branding"], "21": ["=AD DS", "Active Directory Domain Services"], "22": ["domain join", "domain-joined", "domain joined"], "23": ["Kerberos", "NTLM"], "24": ["LDAP"], "25": ["OIDC", "OAuth", "OAuth 2.0", "SAML", "WS-Fed", "WS-Federation"], "26": ["Microsoft Graph"], "27": ["=GPO", "Group Policy"], "28": ["=SID", "=SIDs"], "29": ["=ACL", "=ACE"], "30": ["Entra Connect Sync", "Entra Connect", "Azure AD Connect"], "31": ["Cloud Sync"], "32": ["password hash sync", "password hash synchronization", "=PHS"], "33": ["pass-through authentication", "=PTA", "federation", "AD FS"], "34": ["Entra Domain Services"], "35": ["member user", "=Member"], "36": ["guest user", "guest users", "guest", "guests"], "37": ["cloud-only", "synced user", "synced users", "synced identity"], "38": ["B2B collaboration", "=B2B"], "39": ["one-time passcode"], "40": ["=B2C", "External ID", "=CIAM"], "41": ["External collaboration settings"], "42": ["bulk operations", "bulk operation"], "43": ["deleted users", "soft delete", "soft-deleted"], "45": ["security group", "security groups"], "46": ["Microsoft 365 group", "Microsoft 365 groups"], "47": ["=Assigned"], "48": ["dynamic user", "dynamic group", "dynamic groups"], "49": ["dynamic device"], "50": ["dynamic membership rule", "dynamic rule", "membership rule"], "51": ["group owner", "group owners"], "52": ["nested group", "nested groups"], "53": ["role-assignable group", "role-assignable"], "54": ["administrative unit", "administrative units", "=AU"], "55": ["access review", "access reviews"], "58": ["Entra ID Free", "Microsoft Entra ID Free"], "59": ["=P1", "Entra ID P1", "Microsoft Entra ID P1"], "60": ["=P2", "Entra ID P2", "Microsoft Entra ID P2"], "61": ["entitlement management"], "62": ["Microsoft 365 E3", "Microsoft 365 E5", "Microsoft 365 E3 / E5", "Microsoft 365 E7"], "63": ["Microsoft 365 Business Premium", "Business Premium"], "64": ["EMS E3", "EMS E5", "=EMS", "Enterprise Mobility + Security"], "65": ["Intune", "Microsoft Intune"], "66": ["Entra Suite"], "67": ["Entra ID Governance", "ID Governance", "Microsoft Entra ID Governance"], "68": ["security defaults"], "69": ["Conditional Access"], "70": ["=MFA"], "71": ["=PIM", "Privileged Identity Management"], "72": ["Identity Protection", "ID Protection"], "73": ["usage location"], "74": ["group-based licensing"], "75": ["=SSPR", "self-service password reset"], "77": ["number of methods"], "78": ["security questions", "security question"], "79": ["two-gate"], "81": ["password writeback", "writeback"], "83": ["Azure RBAC", "=RBAC"], "84": ["role assignment", "role assignments"], "85": ["scope", "scopes"], "86": ["role definition", "role definitions"], "87": ["=NotActions", "=Actions"], "88": ["=DataActions", "=NotDataActions"], "89": ["=AssignableScopes"], "90": ["=Owner"], "91": ["=Contributor"], "92": ["=Reader"], "93": ["User Access Administrator"], "94": ["custom role", "custom roles"], "95": ["deny assignment", "deny assignments"], "97": ["Entra role", "Entra roles", "Azure role", "Azure roles"], "98": ["Global Administrator", "Global Admin"], "99": ["elevate access", "=elevate"], "100": ["least privilege"], "101": ["break-glass", "emergency access"], "102": ["Azure Resource Manager", "=ARM"], "103": ["management group", "management groups"], "104": ["root management group", "Tenant Root Group"], "106": ["subscription", "subscriptions"], "107": ["Pay-As-You-Go", "=PAYG", "Enterprise Agreement", "=CSP"], "108": ["resource group", "resource groups", "=RG"], "110": ["moving resources", "move resources"], "111": ["Resource Mover"], "112": ["region", "regions"], "113": ["availability zone", "availability zones"], "114": ["fault domain", "update domain", "availability set"], "115": ["region pair", "region pairs", "paired region"], "116": ["sovereign cloud", "sovereign clouds", "Azure Government", "Azure China", "Azure Germany"], "117": ["Azure Stack Hub"], "118": ["Lighthouse"], "119": ["Azure Policy", "=Policy"], "120": ["policy definition", "policy definitions"], "121": ["initiative", "initiatives"], "122": ["policy assignment", "policy assignments"], "123": ["exclusion", "exclusions"], "124": ["exemption", "exemptions", "=Waiver", "=Mitigated"], "125": ["=Deny"], "126": ["=Audit"], "127": ["=Append", "=Modify"], "128": ["AuditIfNotExists", "DeployIfNotExists"], "129": ["=Disabled"], "131": ["remediation", "remediation task"], "132": ["compliance evaluation"], "133": ["regulatory compliance"], "134": ["resource lock", "resource locks", "=lock", "=locks", "=Lock", "=Locks"], "135": ["CanNotDelete", "Delete lock"], "136": ["ReadOnly"], "138": ["tag", "tags"], "139": ["tag inheritance"], "141": ["Cost Management"], "142": ["Cost analysis"], "143": ["budget", "budgets"], "144": ["cost alert", "cost alerts", "anomaly alert"], "145": ["Azure Advisor", "=Advisor"], "146": ["reservation", "reservations", "reserved instance", "reserved instances"], "147": ["savings plan", "savings plans"], "148": ["Hybrid Benefit"], "149": ["Pricing calculator", "TCO calculator", "=TCO"], "0": ["Azure Information Protection P1", "Azure Information Protection P2", "Information Protection P1", "Information Protection P2"], "13": ["Device settings", "Maximum number of devices"], "44": ["Block sign-in", "Account enabled"], "56": ["Group expiration policy", "expiration policy"], "57": ["naming policy"], "82": ["SSPR Notifications"], "96": ["Check access", "Interpret access assignments"], "105": ["Hierarchy settings", "default management group"], "109": ["Resource provider", "resource providers"], "130": ["enforcementMode"], "140": ["Tag Contributor"]}};
+const cards = DATA.cards.map((c, i) => ({ id: i + 1, g: c[0], t: c[1], d: c[2], r: c[3] }));
+const gName = Object.fromEntries(DATA.groups.map(g => [g[0], g[1]]));
+const esc = s => s.replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+
+/* glossary */
+const glist = document.getElementById("glist");
+if (glist) glist.innerHTML = DATA.groups.map(g =>
+  `<h3 id="g-${g[0]}">${esc(g[1])}</h3><div class="terms">${cards.filter(c => c.g === g[0]).map(c =>
+    `<span class="term" data-id="${c.id}" tabindex="0">${esc(c.t)}</span>`).join("")}</div>`).join("");
+
+/* alias regex */
+const cs = new Map(), ci = new Map(), all = [];
+Object.entries(DATA.aliases).forEach(([id, list]) => list.forEach(a => {
+  if (a[0] === "=") { cs.set(a.slice(1), +id); all.push(a.slice(1)); }
+  else { ci.set(a.toLowerCase(), +id); all.push(a); }
+}));
+const uniq = [...new Set(all)].sort((a, b) => b.length - a.length);
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const RE = new RegExp("(?<![A-Za-z0-9])(?:" + uniq.map(reEsc).join("|") + ")(?![A-Za-z0-9])", "gi");
+const lookup = m => cs.get(m) ?? ci.get(m.toLowerCase());
+
+const root = document.getElementById("content");
+const SKIP = new Set(["A", "SPAN_FLOWREFS", "CODE", "SVG", "H1", "H2", "H3", "H4", "SCRIPT", "STYLE"]);
+let seen = new Set(), count = 0;
+const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+  acceptNode(n) {
+    if (n.nodeType === 1) {
+      if (n.id === "glist") return NodeFilter.FILTER_REJECT;
+      if (/^H[23]$/.test(n.tagName)) return NodeFilter.FILTER_ACCEPT;
+      return SKIP.has(n.tagName.toUpperCase()) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
+    }
+    return NodeFilter.FILTER_ACCEPT;
+  }
+});
+const texts = [];
+for (let n = walker.nextNode(); n; n = walker.nextNode()) texts.push(n);
+for (const n of texts) {
+  if (n.nodeType === 1) { seen = new Set(); continue; }   // 新 section：重置
+  const s = n.nodeValue; RE.lastIndex = 0;
+  if (!RE.test(s)) continue;
+  RE.lastIndex = 0;
+  const frag = document.createDocumentFragment(); let last = 0, m, hit = false;
+  while ((m = RE.exec(s))) {
+    const id = lookup(m[0]); if (!id) continue;
+    hit = true;
+    frag.append(s.slice(last, m.index));
+    const sp = document.createElement("span");
+    sp.className = "term"; sp.dataset.id = id; sp.textContent = m[0];
+    if (!seen.has(id)) { sp.tabIndex = 0; seen.add(id); }
+    frag.append(sp); count++; last = m.index + m[0].length;
+  }
+  if (!hit) continue;
+  frag.append(s.slice(last));
+  n.replaceWith(frag);
+}
+const used = new Set([...root.querySelectorAll("main .term")].map(e => e.dataset.id));
+document.getElementById("info").textContent = glist ? `共 ${cards.length} 个概念 · ${DATA.groups.length} 组` : `笔记里标出 ${count} 处概念 · 索引共 ${cards.length} 个`;
+
+/* tooltip */
+const tip = document.getElementById("tip");
+let cur = null, pinned = false, hideT = 0;
+function show(el) {
+  clearTimeout(hideT);
+  const c = cards[el.dataset.id - 1]; if (!c) return;
+  if (cur && cur !== el) cur.classList.remove("on");
+  cur = el; el.classList.add("on");
+  tip.innerHTML = `<div class="g">${esc(gName[c.g])} · #${c.id}</div><h4>${esc(c.t)}</h4>
+    <span class="lbl d">定义 / 含义</span><p>${esc(c.d)}</p><span class="lbl r">关联 / 陷阱</span><p>${esc(c.r)}</p>`;
+  tip.classList.add("show");
+  const r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+  let left = Math.min(Math.max(12, r.left), window.innerWidth - tw - 12);
+  let top = r.bottom + 8;
+  if (top + th > window.innerHeight - 8 && r.top - th - 8 > 8) top = r.top - th - 8;
+  tip.style.left = left + "px"; tip.style.top = Math.max(8, top) + "px";
+}
+function hide() { tip.classList.remove("show"); if (cur) cur.classList.remove("on"); cur = null; pinned = false; }
+document.addEventListener("mouseover", e => {
+  const t = e.target.closest(".term"); if (t && !pinned) show(t);
+  else if (e.target.closest("#tip")) clearTimeout(hideT);
+});
+document.addEventListener("mouseout", e => {
+  if (pinned) return;
+  if (e.target.closest(".term") || e.target.closest("#tip")) { hideT = setTimeout(hide, 120); }
+});
+document.addEventListener("click", e => {
+  const t = e.target.closest(".term");
+  if (t) { if (cur === t && pinned) { hide(); } else { show(t); pinned = true; } return; }
+  if (!e.target.closest("#tip")) hide();
+});
+document.addEventListener("focusin", e => { const t = e.target.closest(".term"); if (t) show(t); });
+document.addEventListener("focusout", e => { if (e.target.closest(".term") && !pinned) hide(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") hide();
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList?.contains("term")) { e.preventDefault(); e.target.click(); }
+});
+window.addEventListener("scroll", () => { if (!pinned) hide(); else if (cur) show(cur); }, { passive: true });
+
+if (location.hash.length > 1) { const tgt = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (tgt) setTimeout(() => tgt.scrollIntoView({ block: "center", behavior: "instant" }), 50); }
+}
+</script>
+</body>
+</html>
