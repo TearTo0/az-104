@@ -199,7 +199,7 @@ const CARDS = [
 ["gr", "Dynamic membership rule", "动态组的表达式，格式 属性 运算符 值，如 user.country -eq \"Canada\"，可用 -and / -or 组合。", "改规则后需要时间重新计算成员；规则写错会导致成员清空。"],
 ["gr", "MemberOf 规则（MemberOf Next）", "dynamic group 规则 user.memberOf -any (group.objectId -in [...])，把几个 source group 的成员拍平到一个 group，可以再拿去分配 license 或 app。", "预览功能：旧版 2026-11-03 已停用，新版 MemberOf Next 要 Entra ID Governance、每天更新两次。只取 source group 的 direct member（嵌套的下一层不算），source 必须是 assigned group。"],
 ["gr", "Group owner", "可以管理 group 成员和设置的用户，不一定是管理员。", "常用于把组的日常维护交给业务部门。"],
-["gr", "Nested group", "group 里包含另一个 group。security group 支持嵌套。", "很多场景不支持嵌套成员继承：group-based licensing 只给第一层 member，部分 SaaS app 也一样；Azure RBAC 支持。Microsoft 365 group 和 role-assignable group 不能嵌套。"],
+["gr", "Nested group", "group 里包含另一个 group，只有 security group 支持。好处：按组织结构分层，上层 group 授权一次就覆盖所有下层，人员变动只改底层 group。", "Azure RBAC 和 Conditional Access 认嵌套成员；group-based licensing、enterprise app 分配（含 SSO、provisioning）只认第一层。Microsoft 365 group、role-assignable group、dynamic group、本地同步来的 group 都不能再放 group。"],
 ["gr", "Role-assignable group", "创建时打开「Microsoft Entra roles can be assigned to the group」，之后可以把 Entra role 分配给这个 group。", "只能在创建时开启，之后不能改；不能是 dynamic group；需要 P1。"],
 ["gr", "Administrative unit（AU）", "Entra ID 里的管理范围容器，把 user、group、device 放进去，再把 Entra role 限定在这个 AU 上，实现「只管某部门」的委派。", "作用于 Entra 目录对象，不是 Azure 资源（Azure 资源的范围是 management group / subscription / resource group）。AU 管理员需要 P1。"],
 ["gr", "Role-assignable group", "创建时把「Microsoft Entra roles can be assigned to the group」设为 Yes（isAssignableToRole = true）的 security 或 Microsoft 365 group，只有这种 group 能被分配 Entra role。", "只能在创建时设置，之后不能改，现有 group 不能转；不能是 dynamic group；要 P1，每个 tenant 最多 500 个。Azure RBAC 没有这个限制，任何 security group 都能分配 Azure role。"],
