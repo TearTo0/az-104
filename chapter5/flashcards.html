@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>AZ-104 第五章 Flash Cards</title>
+<meta name="claude:search" content="AZ-104 chapter 4 flashcards, networking: VNet, subnet, public IP, NAT gateway, peering, UDR, Network Watcher, NSG, ASG, service tags, Bastion, service endpoints, private endpoints, Azure DNS, Load Balancer, Application Gateway">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#00463c; --brand-ink:#ffffff; --lime:#e6f5c8; --coral:#ff6f59;
+  --bg:#f6f8f4; --surface:#ffffff; --ink:#14211e; --muted:#55645f; --line:#d9e2dc;
+  --chip:#eef3ee; --chip-on:#00463c; --chip-on-ink:#fff; --known:#2f7d4f; --shadow:0 10px 30px rgba(0,40,30,.10);
+}
+[data-theme="dark"]{
+  --bg:#0d1513; --surface:#15211e; --ink:#e8efe9; --muted:#9db0a8; --line:#2a3a35;
+  --chip:#1c2a26; --chip-on:#e6f5c8; --chip-on-ink:#00463c; --known:#7fd39a; --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    --bg:#0d1513; --surface:#15211e; --ink:#e8efe9; --muted:#9db0a8; --line:#2a3a35;
+    --chip:#1c2a26; --chip-on:#e6f5c8; --chip-on-ink:#00463c; --known:#7fd39a; --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+header{background:var(--brand);color:var(--brand-ink);padding:28px 20px 22px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header h1{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:clamp(24px,5vw,38px);margin:0 0 6px;letter-spacing:-.01em}
+header p{margin:0;color:var(--lime);max-width:720px}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:14px}
+.stats b{font-family:"Inter Tight",sans-serif;font-size:20px;color:#fff;margin-right:4px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--surface);min-height:44px;padding:0 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);font-weight:600}
+.search{flex:1 1 200px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface)}
+.btn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer}
+.btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn[aria-pressed="true"]{background:var(--coral);color:#fff;border-color:var(--coral)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:thin}
+.chip{flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--chip);cursor:pointer;font-size:14px;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on)}
+main{padding:18px 0 60px}
+/* study card */
+.stage{display:flex;flex-direction:column;align-items:center;gap:14px}
+.pos{font-size:14px;color:var(--muted)}
+.card{width:100%;max-width:680px;min-height:360px;perspective:1400px;cursor:pointer;border:0;background:none;padding:0;text-align:left}
+.inner{position:relative;width:100%;min-height:360px;transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;padding:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:auto}
+.front{background:var(--brand);color:#fff;justify-content:center;align-items:center;text-align:center}
+.front .grp{position:absolute;top:18px;left:22px;font-size:13px;color:var(--lime);letter-spacing:.02em}
+.front .num{position:absolute;top:18px;right:22px;font-size:13px;color:var(--lime)}
+.front h2{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(26px,6vw,42px);margin:0;line-height:1.15}
+.front .hint{position:absolute;bottom:16px;font-size:13px;color:var(--lime);opacity:.85}
+.back{background:var(--surface);color:var(--ink);transform:rotateY(180deg);border:1px solid var(--line)}
+.back h3{font-family:"Inter Tight",sans-serif;margin:0 0 10px;font-size:20px;color:var(--ink)}
+.lbl{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;margin-bottom:6px}
+.lbl.def{background:var(--lime);color:#00463c}
+.lbl.rel{background:var(--coral);color:#fff;margin-top:14px}
+.back p{margin:0}
+.known-tag{color:var(--known);font-weight:600;font-size:13px}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.kbd{font-size:13px;color:var(--muted);text-align:center}
+/* table */
+.grouph{font-family:"Inter Tight",sans-serif;font-size:18px;margin:26px 0 8px;padding-left:10px;border-left:4px solid var(--coral)}
+.grouph small{font-family:Inter,sans-serif;font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;font-size:14.5px}
+th{background:var(--chip);font-weight:600;font-size:13px;color:var(--muted)}
+td.term{font-family:"Inter Tight",sans-serif;font-weight:700;width:24%;min-width:130px}
+td.term .n{display:block;font-family:Inter;font-weight:400;font-size:12px;color:var(--muted)}
+td.rel{color:var(--muted);width:30%}
+tr.k td.term::after{content:" ✓";color:var(--known)}
+.hide-back td.def,.hide-back td.rel{filter:blur(6px);cursor:pointer;transition:filter .2s}
+.hide-back td.def.show,.hide-back td.rel.show{filter:none}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+@media (max-width:640px){
+  table,thead,tbody,tr,td,th{display:block}
+  thead{display:none}
+  tr{border-bottom:1px solid var(--line);padding:8px 0}
+  td{border:0;padding:4px 12px;width:auto!important}
+  .face{padding:20px}
+  .card,.inner{min-height:420px}
+}
+@media (prefers-reduced-motion: reduce){
+  .inner{transition:none}
+}
+footer{color:var(--muted);font-size:13px;padding:0 0 40px}
+</style>
+</head>
+<body>
+<style>
+.sitenav{background:#00352d;color:#e6f5c8;font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.4}
+.sitenav .sn-in{max-width:1180px;margin:0 auto;padding:6px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sitenav .sn-t{font-weight:700;margin-right:8px;color:#fff;white-space:nowrap}
+.sitenav a{color:#e6f5c8;text-decoration:none;padding:8px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+.sitenav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.sitenav a[aria-current="page"]{background:#e6f5c8;color:#00352d;font-weight:600}
+.sitenav a:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+</style><nav class="sitenav" aria-label="站点导航"><div class="sn-in"><span class="sn-t">AZ-104 第五章</span><a href="../index.html">首页</a><a href="flows.html">流程图</a><a href="notes.html">学习笔记</a><a href="glossary.html">概念索引</a><a href="flashcards.html" aria-current="page">Flash cards</a></div></nav>
+<header>
+  <div class="wrap">
+    <h1>AZ-104 第五章 Flash Cards</h1>
+    <p>监控与备份：从 metrics、logs、KQL、alerts 到 vault、restore 和 Site Recovery 的全部概念，按「数据从哪来 → 送到哪、怎么查 → 谁被通知 → 备份放哪、怎么还原 → region 坏了怎么办」的关联顺序分组。</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+<div class="bar">
+  <div class="wrap">
+    <div class="row">
+      <div class="seg" role="group" aria-label="视图">
+        <button type="button" data-view="card" aria-pressed="true">卡片</button>
+        <button type="button" data-view="table" aria-pressed="false">表格</button>
+      </div>
+      <input class="search" id="q" type="search" placeholder="搜索名词或解释…" aria-label="搜索">
+      <button type="button" class="btn" id="shuffle" aria-pressed="false">打乱</button>
+      <button type="button" class="btn" id="onlyNew" aria-pressed="false">只看未掌握</button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="按主题筛选"></div>
+  </div>
+</div>
+<main><div class="wrap" id="app"></div></main>
+<footer><div class="wrap">内容来自「AZ-104 Preparation Guide」第五章笔记、Ep25–Ep29 视频脑图、John Savill 视频和文档列表，并对照 Microsoft Learn 修正了视频里的错误说法。掌握状态只保存在这个浏览器里。</div></footer>
+
+<script>
+{
+const GROUPS = [["md", "① 监控数据类型", "数据从哪来"], ["mx", "② Metrics 与 Metrics explorer", "数字怎么看"], ["ds", "③ Diagnostic settings 与 agent", "数据怎么送出去"], ["la", "④ Log Analytics workspace", "log 存在哪、存多久"], ["kq", "⑤ KQL", "log 怎么查"], ["ar", "⑥ Alert rules", "什么条件触发"], ["ag", "⑦ Action group 与 alert processing rule", "通知谁、什么时候不通知"], ["in", "⑧ Insights 与 Network Watcher", "现成的查看工具"], ["vt", "⑨ Vaults", "备份放哪"], ["bp", "⑩ 保护备份本身", "防误删和勒索"], ["vb", "⑪ VM backup 与 restore", "怎么备、怎么还原"], ["ow", "⑫ 其他 workload、reports 与 alerts", "VM 以外和运维"], ["sr", "⑬ Azure Site Recovery", "整个 region 坏了怎么办"]];
+const CARDS = [["md", "Azure Monitor", "Azure 的统一监控平台：收集 metrics 和 logs，分析（Metrics explorer、Log Analytics、Insights），响应（alerts、autoscale）。", "收集 → 分析 → 响应，三段记住。"], ["md", "Platform metrics", "Azure resource 自动产生的数字型时间序列，1 分钟粒度，免费，保留 93 天。", "VM 内存不是 platform metric，要装 AMA。"], ["md", "Activity log", "subscription 级 control plane 操作记录：谁在什么时候对什么 resource 做了什么；含 Service Health。自动收集，保留 90 天。", "“谁删了 resource”→ activity log；要长期保存用 diagnostic setting 发到 workspace。"], ["md", "Resource logs", "resource 内部的 data plane 操作（如 blob 读写、Key Vault 访问）。", "默认不生成，必须配 diagnostic settings。“谁读了 blob”→ resource log。"], ["md", "Guest OS data", "VM 内部的 performance counter、Windows event log、Syslog。", "要 AMA + DCR，平台看不到 VM 内部。"], ["md", "Entra ID logs", "sign-in、audit、provisioning、risk 日志；Free 保留 7 天，P1/P2 30 天。", "要保留更久，在 Entra 的 diagnostic settings 里发到 workspace 或 storage。"], ["md", "Service Health", "Azure 平台层面的故障、计划维护、健康公告，按你用到的 region 和 service 过滤。", "“Azure 某 region 故障时通知我”→ Service Health alert。"], ["md", "Resource Health", "单个 resource 当前和历史是否可用（Available / Unavailable / Degraded）。", "Service Health 看平台，Resource Health 看你的某个 resource。"], ["mx", "Metrics explorer", "画 metrics 图：选 scope、namespace、metric、aggregation，可 split / filter，可 pin 和建 alert。", "一张图一次最多 30 天，可平移看完 93 天。"], ["mx", "Aggregation", "把 1 分钟数据点汇总的方式：Avg、Min、Max、Sum、Count。", "CPU 看 Avg / Max，请求数看 Sum。"], ["mx", "Dimension（split / filter）", "metric 的属性（如 LUN、drive、API name），用来拆成多条线或只看某个值。", "dimension 值不区分大小写。"], ["mx", "Custom metrics", "应用或 AMA 发到 Azure Monitor Metrics 的自定义指标。", "同样保留 93 天。"], ["mx", "Azure Monitor workspace", "存 Prometheus metrics 的 workspace，保留 18 个月，配 Managed Grafana。", "和 Log Analytics workspace 不是一回事。"], ["mx", "Workbook", "把 metrics、logs、文字组合成交互报告。", "Insights 本质上是预制的 workbook。"], ["mx", "Dashboard", "Azure portal 的可分享面板，pin 图表和查询结果。", ""], ["ds", "Diagnostic settings", "把 resource logs、activity log、metrics 发到 Log Analytics、storage、Event Hubs 或 partner 的配置。", "每个 resource 最多 5 个；每个 setting 里每种 destination 只能一个；数据最多 90 分钟后出现。"], ["ds", "Destination：Storage account", "把日志存进 storage 做便宜的长期归档或审计。", "regional resource 要同 region；不能用 Premium storage。"], ["ds", "Destination：Event Hubs", "把日志流式推给第三方 SIEM 或其他系统。", "“推给 Splunk 等外部 SIEM”→ Event Hubs；要同 region。"], ["ds", "Partner solution", "把日志发给合作伙伴的监控平台（如 Datadog、Elastic）。", ""], ["ds", "Category group（allLogs / audit）", "按组选日志类别：allLogs 全部、audit 只要审计。", "新类别会自动包含在组里。"], ["ds", "AllMetrics", "diagnostic setting 里把 platform metrics 一起发出去的选项。", "要把 metrics 和 log 一起用 KQL 分析时用。"], ["ds", "Azure Monitor Agent (AMA)", "收集 VM、VMSS、Arc 机器 guest 数据的唯一现行 agent。", "取代 MMA（2024-08-31 退役）、Diagnostics extension、Telegraf。"], ["ds", "Data collection rule (DCR)", "定义收什么（counter、event、Syslog）、发到哪、关联哪些机器。", "一台 VM 可关联多个 DCR；也能做 transformation 筛行。"], ["ds", "Log Analytics agent (MMA)", "旧 agent，已于 2024-08-31 退役。", "题里出现 MMA 选项通常是过时答案。"], ["ds", "Azure Policy（DeployIfNotExists）", "用 policy 给一类 resource 自动部署 diagnostic settings 或 AMA。", "“每个新 resource 都要自动配”→ Policy。"], ["la", "Log Analytics workspace", "log 的仓库：按 table 存数据，用 KQL 查，按 GB ingestion 收费。", "尽量少建；按 region 或合规边界划分。"], ["la", "Table plan", "每张表的计费和查询方式：Analytics、Basic、Auxiliary。", "每张表每周只能切换一次。"], ["la", "Analytics plan", "完整 KQL、能做 alert；retention 默认 30 天（Sentinel、App Insights 90），可设 4–730 天。", "31 天内的 retention 已含在 ingestion 价里。"], ["la", "Basic plan", "便宜的 ingestion，按扫描 GB 收查询费，固定 30 天可查询。", "更正：视频说 8 天，已过时。"], ["la", "Auxiliary plan", "最便宜，查询慢，整个 total retention 都可查。", "不能做 alert；适合审计、合规的 verbose log。"], ["la", "Long-term retention", "Analytics retention 之后的低价保存期，total retention 最长 12 年。", "以前叫 archive；更正：MC v2 说 7 年已过时。"], ["la", "Search job", "异步扫描老数据，结果写进新的 _SRCH 表。", "按扫描 GB 收费。"], ["la", "Restore（_RST）", "把一段老数据恢复到热缓存，结果在 _RST 表。", "Auxiliary 表不支持。"], ["la", "Access control mode", "workspace 的权限模式：resource-context（有 resource 权限就能看它的 log）或 workspace-context（要 workspace 权限）。", "默认两种权限都可以。"], ["la", "Commitment tier", "按每天固定 GB 量预购 ingestion，比按量便宜。", ""], ["kq", "KQL (Kusto Query Language)", "从 table 开始，用 | 串接 operator 的查询语言。", ""], ["kq", "where", "筛选行，如 where TimeGenerated > ago(24h)。", ""], ["kq", "summarize ... by", "分组聚合，如 summarize count() by Computer。", "count() 结果列名是 count_。"], ["kq", "project / extend", "project 选或重命名列；extend 新增计算列。", ""], ["kq", "bin()", "按时间分桶，如 bin(TimeGenerated, 5m)，常配 summarize 和 render timechart。", ""], ["kq", "render", "把结果画成图，如 render timechart。", ""], ["kq", "take / top / sort", "take 随便取几行；top 按某列排序后取；sort / order by 排序，默认降序。", ""], ["kq", "join / union", "join 按列横向关联两张表；union 纵向拼接。", ""], ["kq", "Heartbeat", "AMA 每分钟写一行的心跳表。", "“没心跳的 VM”→ summarize max(TimeGenerated) by Computer。"], ["kq", "Perf / Event / Syslog", "Perf 是 performance counter；Event 是 Windows event；Syslog 是 Linux 日志。", ""], ["kq", "AzureActivity", "workspace 里的 activity log 表。", ""], ["kq", "AzureDiagnostics", "老式 resource log 表（所有服务混在一起）；新服务用 resource-specific 表。", ""], ["ar", "Alert rule", "scope + condition（signal + 逻辑）+ severity + action group。", ""], ["ar", "Metric alert", "基于 metrics 的 alert，近实时、stateful；可监控同 region 同类型的多个 resource。", ""], ["ar", "Log search alert", "按 frequency 运行 KQL，看结果行数或数值触发。", "table 改成 Auxiliary 后 alert 失效。"], ["ar", "Activity log alert", "基于 activity log 事件（删除 VM、改 NSG），也包括 Service Health 和 Resource Health alert。", ""], ["ar", "Dynamic threshold", "用机器学习学 baseline 自动定阈值，sensitivity 高 / 中 / 低。", "适合有周期性的指标。"], ["ar", "Static threshold", "固定阈值，如 CPU 大于 80%。", ""], ["ar", "Severity（Sev0–Sev4）", "Sev0 Critical、Sev1 Error、Sev2 Warning、Sev3 Informational、Sev4 Verbose。", "数字越小越严重。"], ["ar", "Alert state", "monitor condition（Fired / Resolved，系统设）和 user response（New / Acknowledged / Closed，人设）。", "stateful alert 条件恢复后自动 resolved。"], ["ar", "Recommended alerts", "portal 给 VM 等 resource 一键开启的常用 alert rule。", ""], ["ag", "Action group", "可复用的通知和动作列表；一条 alert rule 最多 5 个 action group。", "一个 group 给很多 rule 用。"], ["ag", "Notification 类型", "email、email ARM role（Owner、Contributor、Reader、Monitoring Contributor / Reader）、SMS、voice、Azure app push。", "SMS / voice / email 有 rate limit。"], ["ag", "Action 类型", "Automation runbook、Azure Function、Logic App、webhook、secure webhook、ITSM、Event Hubs。", "“alert 后自动重启 VM”→ runbook 或 Logic App。"], ["ag", "Secure webhook", "带 Entra 认证调用 webhook。", ""], ["ag", "Alert processing rule", "alert 触发后按 scope、filter、schedule 批量 suppress 或加 action group；以前叫 action rule。", "最多 30 分钟生效；不作用于 Service Health alert。"], ["ag", "Suppression", "alert processing rule 的一种：去掉 action group 通知，alert 本身仍触发、可见。", "suppress 优先于 apply action group。"], ["ag", "Schedule（one-time / recurring）", "alert processing rule 的生效时间：always、one-time、recurring（如每周六晚）。", "维护窗口题的标准答案。"], ["ag", "Common alert schema", "所有 alert 类型统一的 payload 格式，方便 webhook 和 Logic App 处理。", ""], ["in", "Insights", "针对某类 resource 的预制监控视图（基于 workbook）。", ""], ["in", "VM insights", "VM / VMSS 的 performance 图和 dependency map。", "要 AMA + VM insights DCR；“看进程依赖”→ Map。"], ["in", "Storage insights", "storage account 的 capacity、availability、transactions、latency。", "基于 platform metrics，开箱即用。"], ["in", "Network insights", "network resource 的 topology、health、metrics 总览。", ""], ["in", "Container insights", "AKS 和容器的监控。", "了解即可。"], ["in", "Application Insights", "应用性能监控（APM），含 availability / synthetic test。", "了解即可。"], ["in", "Network Watcher", "按 region 自动启用的网络排错工具箱（IP flow verify、next hop、packet capture、flow logs 等）。", "细节见第 4 章 4.5。"], ["in", "Connection monitor", "持续测试 source 到 destination 的连通性、latency、丢包，结果进 workspace，可告警。", "持续用 Connection monitor，一次性用 connection troubleshoot。"], ["in", "Connection troubleshoot", "一次性检查两点之间能否连通。", ""], ["in", "VNet flow logs", "记录 VNet 内流量的 IP 流日志，配合 traffic analytics。", "NSG flow logs 已不能新建，2027-09-30 退役。"], ["vt", "Azure Backup", "Azure 的备份服务：把 recovery point 存进 vault，按 policy 自动备份。", "找回数据用 Backup，region 级切换用 Site Recovery。"], ["vt", "Recovery Services vault (RSV)", "老 workload 的 vault：Azure VM、VM 里的 SQL / SAP HANA、Azure Files、MARS / MABS / DPM；也用于 Site Recovery。", "默认 GRS；有备份项后不能改 redundancy。"], ["vt", "Backup vault", "新 workload 的 vault：managed disk、Blob、PostgreSQL、AKS、ADLS。", "创建时选 redundancy；不支持 Site Recovery。"], ["vt", "Vault redundancy（LRS / ZRS / GRS）", "recovery point 的存储冗余。", "第一次备份前定好；要 CRR 就选 GRS。"], ["vt", "Cross Region Restore (CRR)", "GRS vault 开启后，随时在 paired region restore。", "只支持 create VM 和 restore disk。"], ["vt", "Business Continuity Center", "统一管理多个 vault 的备份、Site Recovery、policy、job 的入口。", "以前叫 Backup center。"], ["vt", "Vault managed identity", "Backup vault 用自己的 managed identity 访问 source，要给它 role（如 Disk Backup Reader）。", "忘了授权 → 配置备份失败。"], ["vt", "Vault 同 region 规则", "Azure Backup 的 vault 必须和 source 在同一个 region。", "Site Recovery 相反：vault 在 target region。"], ["bp", "Soft delete", "删除的 backup data 免费保留 14 天，期间可恢复；默认开启。", ""], ["bp", "Enhanced soft delete", "可设 14–180 天，可设成 always-on（不可逆）。", "超过 14 天收费。"], ["bp", "Immutable vault", "防止 recovery point 被提前删除或缩短 retention。", "enable → 测试 → lock，lock 后不可逆。"], ["bp", "Multi-user authorization (MUA)", "关键操作（关 soft delete、删备份、改 policy）要另一个人通过 Resource Guard 批准。", "防管理员账号被盗。"], ["bp", "Resource Guard", "MUA 用的保护 resource，放在另一个 subscription 或 tenant，由安全管理员管理。", "要和 vault 同 region。"], ["bp", "Customer-managed key (CMK)", "用自己的 Key Vault key 加密备份数据。", "要在保护任何项目之前开启。"], ["vb", "Backup policy", "schedule（频率）+ retention（日、周、月、年）。", ""], ["vb", "Standard policy", "每天 1 次（或每周）VM 备份；snapshot 保留 1–5 天。", ""], ["vb", "Enhanced policy", "每 4 / 6 / 8 / 12 / 24 小时备份；snapshot 保留 1–30 天。", "Trusted Launch、Premium SSD v2、Ultra disk 必须用它。"], ["vb", "Instant restore", "备份先在本地留 snapshot，近几天的 restore 直接从 snapshot 走，更快。", ""], ["vb", "VM backup extension", "开启备份时自动装的 VMSnapshot / VMSnapshotLinux extension，VM 不用关机。", ""], ["vb", "Recovery point", "某一时刻的备份副本；每个受保护项最多 9999 个，最长 99 年。", ""], ["vb", "App-consistent / crash-consistent", "app-consistent 用 VSS 或 Linux pre/post script，应用数据一致；crash-consistent 相当于突然断电。", "一致性：app > file-system > crash。"], ["vb", "On-demand backup", "手动立即备份一次，自定义保留天数。", ""], ["vb", "Create new VM（restore）", "从 recovery point 新建 VM。", "同 region；不能直接放进 availability set。"], ["vb", "Restore disk", "只恢复 disk，再用 template 自定义建 VM。", "要进 availability set 或改配置时用它。"], ["vb", "Replace existing", "用 recovery point 替换现有 VM 的 disk，之前先拍 snapshot。", "原 VM 必须还在。"], ["vb", "File recovery", "下载 script 把 recovery point 挂成本地盘拷文件，挂载 12 小时。", "只要几个文件时用它。"], ["vb", "Stop backup", "retain backup data（保留，继续付费）或 delete backup data（进入 soft delete）。", ""], ["vb", "MARS agent", "Microsoft Azure Recovery Services agent：备份 Windows 文件、文件夹、system state 到 RSV，每天最多 3 次。", ""], ["vb", "MABS / DPM", "Azure Backup Server / System Center DPM：on-premises 整机和应用（SQL、Exchange、Hyper-V）备份。", ""], ["ow", "Azure Files backup", "RSV 管理的 file share 备份：snapshot 型或 vaulted；可恢复整个 share 或单个文件。", ""], ["ow", "SQL Server in VM backup", "数据库级备份，log backup 最短 15 分钟，可 point-in-time restore。", ""], ["ow", "Disk backup", "Backup vault 管理的 managed disk incremental snapshot。", "snapshot 存在你指定的 RG。"], ["ow", "Blob backup", "operational backup（本地连续）或 vaulted backup（复制到 vault）。", ""], ["ow", "Backup reports", "vault diagnostic settings → workspace → Business Continuity Center 报表。", "数据最多 24 小时后出现。"], ["ow", "Built-in Azure Monitor alerts（Backup）", "security alert Sev0（不能关）和 job failure alert Sev1（默认开）。", "发邮件要 alert processing rule + action group。"], ["sr", "Azure Site Recovery (ASR)", "把 VM 持续复制到另一个 region（或 zone），出事时在 target 启动。", "vault 在 target region。"], ["sr", "Mobility service extension", "开启 replication 时自动装到 VM 上，捕获磁盘写入。", ""], ["sr", "Cache storage account", "在 source region 暂存变更再发往 target。", "在 source，不在 target。"], ["sr", "Replication policy", "recovery point retention（默认 1 天，最多 15 天）+ app-consistent snapshot 频率（默认关）。", "crash-consistent 每 5 分钟一个。"], ["sr", "Multi-VM consistency", "一组 VM 共享 recovery point，用端口 20004 通信。", "多层应用一起 failover 时用。"], ["sr", "Test failover", "DR drill：用选定 recovery point 在隔离 VNet 起 VM，不影响 production 和 replication。", "做完 Cleanup test failover。"], ["sr", "Recovery point 选项", "Latest processed（RTO 最低）、Latest（RPO 最低）、Latest app-consistent、Custom（单台 VM）。", ""], ["sr", "Failover / commit", "真实切换到 target region；commit 确认后删除其他 recovery point。", ""], ["sr", "Re-protect / failback", "re-protect 反向复制回原 region；failback 再切回去。", ""], ["sr", "Recovery plan", "把 VM 分组按顺序 failover，可加 script 和 manual action。", ""], ["sr", "RPO / RTO", "RPO 能接受丢多少数据；RTO 能接受停多久。", "Site Recovery RPO 秒到分钟级。"], ["sr", "Region pair", "Azure 配对的两个 region；GRS、CRR、Key Vault 用它，更新错开。", "较新的 region 可能没有 pair。"], ["sr", "HA vs DR", "availability zone 是 HA（同 region 同步复制）；DR 要跨 region（异步）。", "AZ 不是 DR 方案。"]];
+const KEY = "az104-ch5-known-v1";
+let known = new Set();
+try {
+  const v2 = localStorage.getItem(KEY);
+  if (v2) known = new Set(JSON.parse(v2));
+} catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...known])); } catch(e) {} };
+
+const ALL = CARDS.map((c, i) => ({ id: i + 1, g: c[0], t: c[1], d: c[2], r: c[3] }));
+const gName = Object.fromEntries(GROUPS.map(g => [g[0], g[1]]));
+const state = { view: "card", group: "all", q: "", shuffle: false, onlyNew: false, idx: 0, flipped: false, order: null, hideBack: false };
+
+const esc = s => s.replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+const app = document.getElementById("app");
+
+function list() {
+  let a = ALL.filter(c => (state.group === "all" || c.g === state.group)
+    && (!state.onlyNew || !known.has(c.t))
+    && (!state.q || (c.t + c.d + c.r).toLowerCase().includes(state.q)));
+  if (state.shuffle && state.view === "card") {
+    if (!state.order) { state.order = ALL.map(c => c.id).sort(() => Math.random() - .5); }
+    const pos = new Map(state.order.map((id, i) => [id, i]));
+    a = a.slice().sort((x, y) => pos.get(x.id) - pos.get(y.id));
+  }
+  return a;
+}
+
+function renderStats() {
+  document.getElementById("stats").innerHTML =
+    `<span><b>${ALL.length}</b>张卡片</span><span><b>${GROUPS.length}</b>个主题</span><span><b>${ALL.filter(c => known.has(c.t)).length}</b>已掌握</span>`;
+}
+
+function renderChips() {
+  const chips = [["all", "全部", ALL.length]].concat(GROUPS.map(g => [g[0], g[1], ALL.filter(c => c.g === g[0]).length]));
+  document.getElementById("chips").innerHTML = chips.map(c =>
+    `<button type="button" class="chip" data-g="${c[0]}" aria-pressed="${state.group === c[0]}">${esc(c[1])} · ${c[2]}</button>`).join("");
+}
+
+function renderCard() {
+  const a = list();
+  if (!a.length) { app.innerHTML = `<p class="empty">没有符合条件的卡片。</p>`; return; }
+  if (state.idx >= a.length) state.idx = 0;
+  const c = a[state.idx];
+  const k = known.has(c.t);
+  app.innerHTML = `<div class="stage">
+    <div class="pos">第 ${state.idx + 1} / ${a.length} 张 ${k ? '<span class="known-tag">· 已掌握</span>' : ""}</div>
+    <button type="button" class="card ${state.flipped ? "flipped" : ""}" id="card" aria-label="${esc(c.t)}，点击翻面">
+      <div class="inner">
+        <div class="face front" aria-hidden="${state.flipped}">
+          <span class="grp">${esc(gName[c.g])}</span><span class="num">#${c.id}</span>
+          <h2>${esc(c.t)}</h2>
+          <span class="hint">点击或按空格翻面</span>
+        </div>
+        <div class="face back" aria-hidden="${!state.flipped}">
+          <h3>${esc(c.t)}</h3>
+          <span class="lbl def">定义 / 含义</span><p>${esc(c.d)}</p>
+          <span class="lbl rel">关联 / 陷阱</span><p>${esc(c.r)}</p>
+        </div>
+      </div>
+    </button>
+    <div class="ctrls">
+      <button type="button" class="btn" data-act="prev">← 上一张</button>
+      <button type="button" class="btn" data-act="again">再看看</button>
+      <button type="button" class="btn primary" data-act="know">${k ? "取消已掌握" : "已掌握 ✓"}</button>
+      <button type="button" class="btn" data-act="next">下一张 →</button>
+    </div>
+    <div class="kbd">键盘：空格 / Enter 翻面，← → 切换，K 标记已掌握</div>
+  </div>`;
+}
+
+function renderTable() {
+  const a = list();
+  if (!a.length) { app.innerHTML = `<p class="empty">没有符合条件的卡片。</p>`; return; }
+  const top = `<div class="row" style="justify-content:flex-end;margin-bottom:4px">
+    <button type="button" class="btn" id="hideBack" aria-pressed="${state.hideBack}">${state.hideBack ? "显示全部解释" : "遮住解释（自测）"}</button></div>`;
+  const body = GROUPS.filter(g => a.some(c => c.g === g[0])).map(g => {
+    const rows = a.filter(c => c.g === g[0]);
+    return `<h2 class="grouph">${esc(g[1])}<small>${esc(g[2])} · ${rows.length} 个</small></h2>
+    <table class="${state.hideBack ? "hide-back" : ""}"><thead><tr><th>名词</th><th>定义 / 含义</th><th>关联 / 陷阱</th></tr></thead><tbody>
+    ${rows.map(c => `<tr class="${known.has(c.t) ? "k" : ""}"><td class="term"><span class="n">#${c.id}</span>${esc(c.t)}</td><td class="def">${esc(c.d)}</td><td class="rel">${esc(c.r)}</td></tr>`).join("")}
+    </tbody></table>`;
+  }).join("");
+  app.innerHTML = top + body;
+}
+
+function render() {
+  document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === state.view));
+  document.getElementById("shuffle").setAttribute("aria-pressed", state.shuffle);
+  document.getElementById("onlyNew").setAttribute("aria-pressed", state.onlyNew);
+  renderStats(); renderChips();
+  state.view === "card" ? renderCard() : renderTable();
+}
+
+function step(d) {
+  const n = list().length; if (!n) return;
+  state.idx = (state.idx + d + n) % n; state.flipped = false; render();
+  const el = document.getElementById("card"); if (el) el.focus();
+}
+function toggleKnown() {
+  const a = list(); const c = a[state.idx]; if (!c) return;
+  const wasNew = !known.has(c.t);
+  wasNew ? known.add(c.t) : known.delete(c.t); save();
+  if (wasNew && !state.onlyNew) { step(1); } else { state.flipped = false; render(); }
+}
+
+document.addEventListener("click", e => {
+  const v = e.target.closest("[data-view]"); if (v) { state.view = v.dataset.view; render(); return; }
+  const ch = e.target.closest("[data-g]"); if (ch) { state.group = ch.dataset.g; state.idx = 0; state.flipped = false; render(); return; }
+  if (e.target.closest("#card")) { state.flipped = !state.flipped; document.getElementById("card").classList.toggle("flipped", state.flipped);
+    document.querySelector(".front").setAttribute("aria-hidden", state.flipped); document.querySelector(".back").setAttribute("aria-hidden", !state.flipped); return; }
+  const act = e.target.closest("[data-act]");
+  if (act) { const t = act.dataset.act;
+    if (t === "prev") step(-1); else if (t === "next" || t === "again") step(1); else if (t === "know") toggleKnown(); return; }
+  if (e.target.closest("#shuffle")) { state.shuffle = !state.shuffle; state.order = null; state.idx = 0; state.flipped = false; render(); return; }
+  if (e.target.closest("#onlyNew")) { state.onlyNew = !state.onlyNew; state.idx = 0; state.flipped = false; render(); return; }
+  if (e.target.closest("#hideBack")) { state.hideBack = !state.hideBack; render(); return; }
+  const cell = e.target.closest(".hide-back td.def, .hide-back td.rel"); if (cell) { cell.classList.toggle("show"); }
+});
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); state.idx = 0; state.flipped = false; render(); });
+document.addEventListener("keydown", e => {
+  if (state.view !== "card" || e.target.matches("input")) return;
+  if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  else if (e.key === "k" || e.key === "K") { toggleKnown(); }
+  else if ((e.key === " " || e.key === "Enter") && !e.target.closest("button")) { e.preventDefault(); document.getElementById("card")?.click(); }
+});
+render();
+}
+</script>
+</body>
+</html>
