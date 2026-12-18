@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>AZ-104 第四章 Flash Cards</title>
+<meta name="claude:search" content="AZ-104 chapter 4 flashcards, networking: VNet, subnet, public IP, NAT gateway, peering, UDR, Network Watcher, NSG, ASG, service tags, Bastion, service endpoints, private endpoints, Azure DNS, Load Balancer, Application Gateway">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#00463c; --brand-ink:#ffffff; --lime:#e6f5c8; --coral:#ff6f59;
+  --bg:#f6f8f4; --surface:#ffffff; --ink:#14211e; --muted:#55645f; --line:#d9e2dc;
+  --chip:#eef3ee; --chip-on:#00463c; --chip-on-ink:#fff; --known:#2f7d4f; --shadow:0 10px 30px rgba(0,40,30,.10);
+}
+[data-theme="dark"]{
+  --bg:#0d1513; --surface:#15211e; --ink:#e8efe9; --muted:#9db0a8; --line:#2a3a35;
+  --chip:#1c2a26; --chip-on:#e6f5c8; --chip-on-ink:#00463c; --known:#7fd39a; --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    --bg:#0d1513; --surface:#15211e; --ink:#e8efe9; --muted:#9db0a8; --line:#2a3a35;
+    --chip:#1c2a26; --chip-on:#e6f5c8; --chip-on-ink:#00463c; --known:#7fd39a; --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+header{background:var(--brand);color:var(--brand-ink);padding:28px 20px 22px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header h1{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:clamp(24px,5vw,38px);margin:0 0 6px;letter-spacing:-.01em}
+header p{margin:0;color:var(--lime);max-width:720px}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:14px}
+.stats b{font-family:"Inter Tight",sans-serif;font-size:20px;color:#fff;margin-right:4px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--surface);min-height:44px;padding:0 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);font-weight:600}
+.search{flex:1 1 200px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface)}
+.btn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer}
+.btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn[aria-pressed="true"]{background:var(--coral);color:#fff;border-color:var(--coral)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:thin}
+.chip{flex:0 0 auto;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--chip);cursor:pointer;font-size:14px;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on)}
+main{padding:18px 0 60px}
+/* study card */
+.stage{display:flex;flex-direction:column;align-items:center;gap:14px}
+.pos{font-size:14px;color:var(--muted)}
+.card{width:100%;max-width:680px;min-height:360px;perspective:1400px;cursor:pointer;border:0;background:none;padding:0;text-align:left}
+.inner{position:relative;width:100%;min-height:360px;transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;padding:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:auto}
+.front{background:var(--brand);color:#fff;justify-content:center;align-items:center;text-align:center}
+.front .grp{position:absolute;top:18px;left:22px;font-size:13px;color:var(--lime);letter-spacing:.02em}
+.front .num{position:absolute;top:18px;right:22px;font-size:13px;color:var(--lime)}
+.front h2{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(26px,6vw,42px);margin:0;line-height:1.15}
+.front .hint{position:absolute;bottom:16px;font-size:13px;color:var(--lime);opacity:.85}
+.back{background:var(--surface);color:var(--ink);transform:rotateY(180deg);border:1px solid var(--line)}
+.back h3{font-family:"Inter Tight",sans-serif;margin:0 0 10px;font-size:20px;color:var(--ink)}
+.lbl{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;margin-bottom:6px}
+.lbl.def{background:var(--lime);color:#00463c}
+.lbl.rel{background:var(--coral);color:#fff;margin-top:14px}
+.back p{margin:0}
+.known-tag{color:var(--known);font-weight:600;font-size:13px}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.kbd{font-size:13px;color:var(--muted);text-align:center}
+/* table */
+.grouph{font-family:"Inter Tight",sans-serif;font-size:18px;margin:26px 0 8px;padding-left:10px;border-left:4px solid var(--coral)}
+.grouph small{font-family:Inter,sans-serif;font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;font-size:14.5px}
+th{background:var(--chip);font-weight:600;font-size:13px;color:var(--muted)}
+td.term{font-family:"Inter Tight",sans-serif;font-weight:700;width:24%;min-width:130px}
+td.term .n{display:block;font-family:Inter;font-weight:400;font-size:12px;color:var(--muted)}
+td.rel{color:var(--muted);width:30%}
+tr.k td.term::after{content:" ✓";color:var(--known)}
+.hide-back td.def,.hide-back td.rel{filter:blur(6px);cursor:pointer;transition:filter .2s}
+.hide-back td.def.show,.hide-back td.rel.show{filter:none}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+@media (max-width:640px){
+  table,thead,tbody,tr,td,th{display:block}
+  thead{display:none}
+  tr{border-bottom:1px solid var(--line);padding:8px 0}
+  td{border:0;padding:4px 12px;width:auto!important}
+  .face{padding:20px}
+  .card,.inner{min-height:420px}
+}
+@media (prefers-reduced-motion: reduce){
+  .inner{transition:none}
+}
+footer{color:var(--muted);font-size:13px;padding:0 0 40px}
+</style>
+</head>
+<body>
+<style>
+.sitenav{background:#00352d;color:#e6f5c8;font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.4}
+.sitenav .sn-in{max-width:1180px;margin:0 auto;padding:6px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sitenav .sn-t{font-weight:700;margin-right:8px;color:#fff;white-space:nowrap}
+.sitenav a{color:#e6f5c8;text-decoration:none;padding:8px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+.sitenav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.sitenav a[aria-current="page"]{background:#e6f5c8;color:#00352d;font-weight:600}
+.sitenav a:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+</style><nav class="sitenav" aria-label="站点导航"><div class="sn-in"><span class="sn-t">AZ-104 第四章</span><a href="../index.html">首页</a><a href="flows.html">流程图</a><a href="notes.html">学习笔记</a><a href="glossary.html">概念索引</a><a href="flashcards.html" aria-current="page">Flash cards</a></div></nav>
+<header>
+  <div class="wrap">
+    <h1>AZ-104 第四章 Flash Cards</h1>
+    <p>网络：从 VNet 到 Application Gateway 的全部概念，按「先有地址 → 进出 internet、连 VNet、改路由、排错 → 再到谁放行、怎么私有地访问 PaaS → 名字解析和负载均衡」的顺序分组。</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+<div class="bar">
+  <div class="wrap">
+    <div class="row">
+      <div class="seg" role="group" aria-label="视图">
+        <button type="button" data-view="card" aria-pressed="true">卡片</button>
+        <button type="button" data-view="table" aria-pressed="false">表格</button>
+      </div>
+      <input class="search" id="q" type="search" placeholder="搜索名词或解释…" aria-label="搜索">
+      <button type="button" class="btn" id="shuffle" aria-pressed="false">打乱</button>
+      <button type="button" class="btn" id="onlyNew" aria-pressed="false">只看未掌握</button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="按主题筛选"></div>
+  </div>
+</div>
+<main><div class="wrap" id="app"></div></main>
+<footer><div class="wrap">内容来自「AZ-104 Preparation Guide」第四章笔记、Ep8–Ep15 视频脑图、John Savill 视频和文档列表，并对照 Microsoft Learn 修正了视频里的错误说法。掌握状态只保存在这个浏览器里。</div></footer>
+
+<script>
+{
+const GROUPS = [["vn", "① VNet 与 subnet", "地址从哪来"], ["ip", "② Public IP 与出站", "怎么进出 internet"], ["pr", "③ Peering 与 hybrid", "VNet 怎么连起来"], ["rt", "④ 路由（UDR）", "packet 走哪条路"], ["nw", "⑤ Network Watcher", "出了问题怎么查"], ["ns", "⑥ NSG", "谁放行"], ["st", "⑦ ASG、service tag 与 Firewall", "用标签写规则"], ["bs", "⑧ Azure Bastion", "安全的管理入口"], ["ep", "⑨ Service endpoint 与 private endpoint", "访问 PaaS 不走公网"], ["dn", "⑩ Azure DNS", "名字解析到哪"], ["lb", "⑪ Azure Load Balancer", "L4 分发"], ["ag", "⑫ Application Gateway 与选型", "L7 和 global"]];
+const CARDS = [["vn", "Virtual network (VNet)", "一个 region、一个 subscription 里的私有地址空间，可以有多段 address space（IPv4，可加 IPv6）。", "不能跨 region；多 region 就建多个 VNet 再 global peering。"], ["vn", "Subnet", "从 VNet 地址段切出的一段，跨该 region 所有 AZ；同 VNet 的 subnet 默认互通。", "有资源的 subnet 改大小前要先清空或确认新范围包含已分配地址。"], ["vn", "Address space", "VNet 的 CIDR 地址段，建议 RFC 1918；可以后加或扩。", "要 peering 的 VNet、Azure 与 on-premises 之间不能重叠；peering 后改要 sync。"], ["vn", "RFC 1918", "私有地址段 10.0.0.0/8、172.16.0.0/12、192.168.0.0/16。", "用非 RFC 1918 的段也不能直接上 internet。"], ["vn", "保留的 5 个地址", "每个 subnet 的 .0 network、.1 default gateway、.2/.3 Azure DNS、最后一个 broadcast。", "/28 能放 16 − 5 = 11 台；最小 subnet /29；IPv6 subnet 固定 /64。"], ["vn", "GatewaySubnet", "VPN / ExpressRoute gateway 专用 subnet，名字固定，建议 /27。", "不要放其他资源。"], ["vn", "Subnet delegation", "把 subnet 交给某个 PaaS 服务专用，如 App Service VNet integration、Container Instances。", "delegated subnet 只能给那个服务用。"], ["vn", "Private IP（dynamic / static）", "Azure 内置 DHCP 分配；static 在 NIC 的 IP configuration 里设。", "在 guest OS 里手动改 static 会断网。"], ["vn", "IP configuration", "NIC 上的一组 IP 设置，一个 NIC 可以有多个；secondary IP 要在 OS 里手动配。", "public IP 关联在 IP configuration 上。"], ["vn", "VNet encryption", "给 VNet 内 VM 之间的流量加密。", "VNet 内流量默认私有但不加密。"], ["vn", "Broadcast / multicast", "Azure VNet 不支持 broadcast 和 multicast；支持 TCP、UDP、ICMP、ESP/AH。", "依赖 broadcast 的旧应用要改。"], ["ip", "Public IP address", "从 region 地址池分配的公网地址，regional 资源，可关联 VM NIC、public LB、NAT gateway、Bastion、VPN gateway、AppGW、Firewall。", "不能移到别的 region。"], ["ip", "Standard SKU public IP", "现在唯一的 SKU：只能 static，支持 zone-redundant / zonal，secure by default（inbound 要 NSG 放行）。", "Basic SKU 已于 2025-09-30 退役；VM 有 public IP 但连不上 → 缺 NSG rule。"], ["ip", "Public IP prefix", "一段连续的公网地址，方便对方加 allowlist。", "NAT gateway 也可以用 prefix。"], ["ip", "BYOIP（Custom IP prefix）", "把自己拥有的公网段带进 Azure（IPv4 最小 /24），保留信誉和对方 allowlist。", "要证明拥有权；老视频说“不能带自己的 IP”已过时。"], ["ip", "DNS name label", "public IP 上的名字，生成 <label>.<region>.cloudapp.azure.com。", "ReverseFqdn 做反向解析。"], ["ip", "NAT gateway", "给一个或多个 subnet 提供 outbound SNAT，用 Standard public IP / prefix，同 region；外面不能主动连进来。", "出站优先级最高；“只出网、IP 固定、不要入站”就选它；SNAT 耗尽的根治。"], ["ip", "Default outbound access", "没配出站方式的 VM 经 Microsoft 隐式 IP 出网，IP 不固定。", "用 2026-03-31 之后 API 版本新建的 VNet 默认 private subnet，没有隐式出站；已有 VNet 不受影响。"], ["ip", "Private subnet", "没有 default outbound 的 subnet，要出网必须配 NAT gateway、public IP 或 LB outbound rule。", "新 VNet 默认就是。"], ["ip", "SNAT", "把多台 VM 的私有源地址换成少数公网地址出网，按 port 区分连接。", "每个 frontend public IP 64,000 个 port；耗尽 → 间歇性出网失败。"], ["pr", "VNet peering", "把两个 VNet 接在 Microsoft backbone 上，用 private IP 互通；是两条单向链接，不可传递。", "两边都要建，都 Connected 才通；按 GB 收数据费。"], ["pr", "Global peering", "跨 region 的 peering；同 region 的叫 regional peering。", "global 更贵；gateway transit 两种都支持。"], ["pr", "Peering 状态", "Initiated（只建了一边）、Connected、Disconnected（对端被删，要两边重建）。", "状态 Initiated → 另一边还没建，不通。"], ["pr", "不可传递（non-transitive）", "A–B、B–C peering 后 A 和 C 仍不通。", "spoke 互通：直接 peering，或经 hub NVA + UDR，或 AVNM。"], ["pr", "Allow forwarded traffic", "peering 设置：接收不是对端 VNet 自己发出的流量（经 NVA 转发的）。", "hub-spoke 经 firewall 时 spoke 侧要开。"], ["pr", "Gateway transit", "hub 侧开 Allow gateway transit、spoke 侧开 Use remote gateways，spoke 用 hub 的 VPN / ER gateway。", "spoke 不能自己有 gateway；只能在一条 peering 上开 Use remote gateways；Basic VPN SKU 不支持。"], ["pr", "AVNM（Azure Virtual Network Manager）", "集中管理多个 VNet：network group（static / Policy 动态）、connectivity configuration（hub-spoke / mesh 自动建 peering）、security admin rules。", "按 VNet 计费；security admin rules 在 NSG 之前评估。"], ["pr", "VPN gateway", "放在 GatewaySubnet 的网关，做 site-to-site / point-to-site 加密隧道；VPN type 用 route-based。", "2026 考纲没点名，只需了解。"], ["pr", "Local network gateway", "代表 on-premises 的对象：on-premises VPN 设备的 public IP + 地址段。", "site-to-site connection 用 shared key 把它和 VPN gateway 连起来。"], ["pr", "Site-to-site / Point-to-site / ExpressRoute", "S2S：整个机房经 IPsec 连 VNet；P2S：单台电脑连；ExpressRoute：不走公网的专线。", "都需要 GatewaySubnet 里的 gateway。"], ["rt", "System routes", "Azure 自动给每个 subnet 生成的 route：VNet 段 → Virtual network、0.0.0.0/0 → Internet、peered → VNet peering 等。", "不能删，只能用 UDR 覆盖。"], ["rt", "Route table（UDR）", "独立资源，里面是 custom route，关联到 subnet（不是 NIC）。", "一个 subnet 只能一个 route table；同 region、同 subscription；不支持关联到 AzureBastionSubnet。"], ["rt", "Next hop type", "Virtual appliance、Virtual network gateway、Virtual network、Internet、None。", "没有 “Virtual network peering” 这种 next hop；None = 丢弃。"], ["rt", "Virtual appliance", "next hop 填 NVA / Azure Firewall 的 private IP，可以在 peered VNet 里。", "NVA 的 NIC 要开 IP forwarding，OS 里也要开转发。"], ["rt", "选路规则", "先最长前缀；前缀相同时 UDR > BGP > system route。", "service endpoint 的 route 覆盖 UDR 和 BGP。"], ["rt", "IP forwarding", "NIC 上的设置，允许 NVA 转发不是发给自己的流量。", "Azure 和 guest OS 都要开。"], ["rt", "Forced tunneling", "UDR 0.0.0.0/0 → gateway 或 firewall，把出网流量送回 on-premises 或集中检查。", "service endpoint 流量仍直接走 backbone。"], ["rt", "Propagate gateway routes", "route table 设置；设为 No，subnet 不接收 gateway 传来的 BGP route。", "“不要 on-premises 传来的 route”就关它。"], ["rt", "Asymmetric routing", "去程经 firewall、回程不经过，stateful firewall 丢弃连接。", "两个方向都要用 UDR 引过去。"], ["rt", "Effective routes", "NIC 上实际生效的路由（system + UDR + BGP 合并）。", "排查“为什么没到 firewall”的第一站，和 Next hop 配合。"], ["nw", "Network Watcher", "region 级的网络诊断服务，建 VNet 时自动启用（NetworkWatcher_<region>，在 NetworkWatcherRG）。", "三类：monitoring、诊断、traffic。"], ["nw", "IP flow verify", "给 five-tuple，返回 Allowed / Denied 和哪条 NSG rule；检查 NSG 和 AVNM admin rules；只针对 VM。", "不发真实流量，不是 ping。"], ["nw", "NSG diagnostics", "对 VM、VMSS、AppGW 评估 NSG，source 可以是 IP、prefix、service tag，还能直接加一条 rule。", "比 IP flow verify 范围更广。"], ["nw", "Next hop", "返回从 VM 到某目标 IP 的 next hop type、IP 和 route table ID。", "只看下一跳，不是 tracert。"], ["nw", "Effective security rules", "NIC 上 subnet NSG + NIC NSG 合并后的实际生效规则。", "PE 的 NIC 在 portal 里不显示。"], ["nw", "Connection troubleshoot", "一次性测 VM 到 VM / FQDN / URI / IP 的连通性和延迟，显示逐跳路径。", "需要 Network Watcher agent extension。"], ["nw", "Connection monitor", "持续测试连通性（TCP / ICMP / HTTP），可以设 alert。", "监测 peering、hybrid 连接。"], ["nw", "Packet capture", "不登录 VM 抓包，存 storage account 或 .cap。", "需要 Network Watcher extension。"], ["nw", "VNet flow logs", "记录整个 VNet 的流量，替代 NSG flow logs。", "NSG flow logs 2025-06-30 起不能新建，2027-09-30 退役。"], ["nw", "Traffic analytics", "分析 flow logs 的可视化服务。", "需要 Log Analytics workspace。"], ["nw", "VPN troubleshoot", "诊断 VPN gateway 和 connection 的问题。", "site-to-site 连不上时用。"], ["nw", "Network Watcher agent extension", "VM 上的扩展，packet capture 和 connection troubleshoot 需要。", "报错先查有没有装。"], ["ns", "Network security group (NSG)", "免费的 L4 stateful 过滤器，挂在 subnet 和 / 或 NIC，按 priority 从小到大匹配，命中就停。", "必须和关联资源同 region、同 subscription；不认 FQDN。"], ["ns", "NSG rule 属性", "priority、name、source、source port、destination、destination port、protocol（TCP / UDP / ICMP / Any）、action、direction。", "source / destination 可以是 IP、service tag、ASG。"], ["ns", "Priority", "自定义 rule 100–4096，数字越小越先匹配。", "留间隔（100、110）方便插入。"], ["ns", "Default rules", "inbound 65000 AllowVNetInBound、65001 AllowAzureLoadBalancerInBound、65500 DenyAllInbound；outbound 65000/65001 AllowInternetOutBound/65500。", "不能删，只能用更高优先级覆盖。"], ["ns", "Stateful", "放行一个方向，回包自动放行；改 rule 只影响新连接。", "改了 deny 后已有连接还通是正常的。"], ["ns", "两层 NSG 评估顺序", "inbound 先 subnet NSG 再 NIC NSG；outbound 先 NIC 再 subnet；两层都有就两层都要 Allow。", "某层没有 NSG 就不过滤。"], ["ns", "Security admin rules", "AVNM 下发的规则，在 NSG 之前评估，可以强制 allow / deny。", "IP flow verify 也会检查它。"], ["ns", "168.63.129.16", "Azure 平台的虚拟 IP：DNS、DHCP、health probe 来源；不受 NSG 限制。", "custom DNS 的 conditional forwarder 指向它。"], ["ns", "169.254.169.254（IMDS）", "Instance Metadata Service 地址，不受 NSG 限制。", "VM 内查自身元数据。"], ["ns", "Outbound TCP 25", "大多数订阅封了 outbound 25。", "发邮件用 587 的 authenticated SMTP relay；KMS 激活用 1688。"], ["st", "Application security group (ASG)", "给 NIC 打的角色标签（web、db），在 NSG rule 里当 source / destination。", "同一 ASG 的 NIC 必须在同一个 VNet；一个 NIC 可属于多个 ASG；自己不过滤。"], ["st", "Service tag", "Microsoft 维护的 IP 前缀组，写在 NSG / Firewall / UDR 里，有 region 版本如 Storage.WestUS。", "AzureCloud 范围太大，别随便放行。"], ["st", "VirtualNetwork（tag）", "VNet 地址段 + peered VNet + on-premises（VPN / ER）+ UDR 前缀。", "比想象的大。"], ["st", "Internet（tag）", "VNet 之外、可公网访问的地址，包括 Azure 的 public IP。", ""], ["st", "AzureLoadBalancer（tag）", "health probe 来源 168.63.129.16。", "自定义 DenyAll 前要先放行它。"], ["st", "Azure Firewall", "托管防火墙，L3–L7：network rule、application rule、FQDN、DNAT / SNAT、threat intelligence。", "SKU Basic / Standard / Premium（TLS inspection、IDPS）；放在 hub，配 UDR 引流量；subnet AzureFirewallSubnet /26。"], ["st", "DDoS Network Protection", "按 VNet 开的增强 DDoS 防护（旧名 DDoS Standard）；另有按 IP 的 DDoS IP Protection。", "基础防护默认免费。"], ["bs", "Azure Bastion", "托管 jump box：用户经 portal（HTTPS 443）或本地 client 连 Bastion，Bastion 用 private IP 走 RDP / SSH 连 VM。", "VM 不需要 public IP；可连 peered VNet 的 VM。"], ["bs", "AzureBastionSubnet", "Bastion 专用 subnet：/26 或更大，同 VNet 同 RG，不能放其他资源，不支持 UDR。", "/27 对新部署不合格；Developer SKU 不需要。"], ["bs", "Bastion Developer SKU", "免费、共享，不要 subnet 和 public IP，一次连 1 台 VM，不支持 peering。", "连不上另一个 VNet 的 VM 可能就是它。"], ["bs", "Bastion Basic SKU", "固定 2 个 instance（40 RDP / 80 SSH），支持 peering，只能 portal 连。", "要 native client 就不够。"], ["bs", "Bastion Standard SKU", "host scaling 2–50 instance，native client（az network bastion rdp/ssh）、IP-based connection、custom port、shareable link、file transfer。", "SKU 只能升不能降。"], ["bs", "Bastion Premium SKU", "Standard 的全部 + session recording + private-only deployment（不要 public IP）。", "录屏审计、完全不要 public IP → Premium。"], ["bs", "Native client", "用本地 RDP / SSH client 经 Bastion 连 VM：az network bastion rdp / ssh / tunnel。", "至少 Standard。"], ["bs", "Bastion 连接权限", "VM、VM 的 NIC、Bastion 资源上的 Reader（peered 时加目标 VNet Reader）；Entra 登录加 VM Administrator / User Login。", "目标 VM 的 NSG 要放行来自 AzureBastionSubnet 的 3389 / 22。"], ["ep", "Service endpoint", "subnet 上按服务开，让去 PaaS 的流量走 backbone 并带上 subnet 身份；PaaS 地址仍是 public IP。", "还要在 PaaS 上加 VNet rule；免费；on-premises 不能用。"], ["ep", "VNet rule（PaaS firewall）", "PaaS 资源 networking 里允许某个 subnet 访问的规则，配合 service endpoint。", "只开 service endpoint 不会自动有访问权。"], ["ep", "VirtualNetworkServiceEndpoint", "开 service endpoint 后 effective routes 里出现的 next hop type。", "覆盖 UDR 和 BGP，forced tunneling 时服务流量仍直走 backbone。"], ["ep", "Service endpoint policy", "限制 subnet 只能访问指定的 storage account，防 data exfiltration。", "“只能去某几个 account”用它。"], ["ep", "Private endpoint (PE)", "在你的 subnet 里给某个 PaaS 实例的某个 sub-resource 开的只读 NIC，有 private IP。", "同 region 同 subscription 的 VNet；peered 和 on-premises 都能用；不会自动关 public access。"], ["ep", "Private Link", "Azure 的私有访问平台，private endpoint 和 Private Link service 都属于它。", "Microsoft 现在推荐的 PaaS 私有访问方式。"], ["ep", "Sub-resource（target sub-resource）", "PE 对应的具体服务端点：storage 的 blob、file、queue、table、web、dfs 各要一个 PE。", "只给 blob 建了 PE，Azure Files 还走公网。"], ["ep", "PE 连接审批", "有 privateEndpointConnectionsApproval/action 就 automatic，否则 manual，状态 Pending 等 owner 批准。", "只有 Approved 能传流量。"], ["ep", "Public network access", "PaaS 资源上的设置，设为 Disabled 才真正关掉公网访问。", "建了 PE 后公网仍能访问 → 没关它。"], ["ep", "privatelink DNS zone", "如 privatelink.blob.core.windows.net，A record 指向 PE 的 private IP；公网 DNS 把原名 CNAME 到 privatelink 名。", "要 link 到发起查询的 VNet；应用 URL 和证书名不用改。"], ["ep", "DNS zone group", "PE 上的设置，自动在 private DNS zone 里维护 A record。", ""], ["ep", "Private Link service", "把自己放在 Standard internal LB 后的服务发布出去，别人对它建 PE；做 NAT，地址重叠也能用。", "用 alias 连接要 manual 审批。"], ["ep", "Data exfiltration", "数据被带到不该去的 storage account / 租户。", "service endpoint policy 或 PE + 关 public access 防它。"], ["dn", "Azure DNS", "Microsoft 的权威 DNS 托管；不是 registrar，不提供 public recursive DNS，不支持 zone transfer。", ""], ["dn", "Public DNS zone", "对全网生效的 zone，Azure 分配 4 个 name server。", "外面解析不到 → registrar 还没改 NS。"], ["dn", "Delegation", "到 registrar 把域名的 NS 改成 Azure 的 4 个 name server。", "四个都要填才有 SLA；不支持 vanity name server。"], ["dn", "Subdomain delegation", "在 parent zone 里加和 child zone 同名的 NS record set（+ Child zone 自动加）。", "每次 delegation 有两份 NS：parent 里的和 child apex 的。"], ["dn", "Zone apex", "zone 本身的名字（如 contoso.com）。", "apex 不能放 CNAME → 用 alias record。"], ["dn", "Alias record", "A / AAAA / CNAME record set 指向 Azure 资源（Standard public IP、Traffic Manager、CDN、Front Door、同 zone record set）。", "IP 变自动跟、资源删 record 变空（防 dangling），可用在 apex；不额外收费。"], ["dn", "Dangling DNS", "DNS record 还指向已删除的资源，被别人抢注同名资源（subdomain takeover）。", "alias record 跟资源生命周期走，可防止。"], ["dn", "Private DNS zone", "名字随便取，只在 link 了的 VNet 里能解析。", "每个 subscription 1,000 个 zone，每个 zone 25,000 个 record set。"], ["dn", "Virtual network link", "把 private DNS zone 关联到 VNet：registration（autoregistration）或 resolution。", "一个 VNet 只能 1 个 registration zone，可 link 1,000 个 zone 解析。"], ["dn", "Autoregistration", "registration link 让 VM 的 A record 自动创建、VM 删除或停止时删除。", "只对 VM、只对 primary NIC、不生成 PTR；ILB 的名字要手动加。"], ["dn", "Azure-provided DNS", "VNet 默认 DNS（168.63.129.16），先查 link 的 private zone 再查 public。", "VNet 改成 custom DNS 后 private zone 不再自动参与。"], ["dn", "Custom DNS server", "VNet 设置里指定的自建 DNS；VM 要 DHCP renew 才生效。", "要对 private / privatelink zone 配 conditional forwarder 到 168.63.129.16。"], ["dn", "Conditional forwarder", "DNS server 上按域名转发查询的规则。", "on-premises 把 blob.core.windows.net（public 名）转发到 Private Resolver inbound endpoint。"], ["dn", "DNS Private Resolver", "托管的混合解析：inbound endpoint 让 on-premises 查 Azure private zone；outbound endpoint + forwarding ruleset 让 Azure 查 on-premises。", "替代 forwarder VM。"], ["dn", "Split-horizon", "public 和 private zone 同名：VNet 内解析到 private IP，外部到 public IP。", ""], ["dn", "PTR record / reverse lookup", "in-addr.arpa zone 里的 record，从 IP 查名字。", "public IP 设 ReverseFqdn；private IP 在 private reverse zone 手动维护。"], ["dn", "Fallback to Internet", "privatelink zone VNet link 上的选项：zone 里没有 record 时回退到公网解析，避免 NXDOMAIN。", ""], ["lb", "Azure Load Balancer", "regional L4（TCP / UDP）负载均衡；frontend 是 public IP 就是 public LB，是 private IP 就是 internal LB。", "不做 TLS offload、不看 HTTP；backend 看到原始客户端 IP。"], ["lb", "Standard Load Balancer", "常规 SKU，secure by default（backend NSG 要放行），zone-redundant，backend 同一个 VNet。", "Basic LB 已于 2025-09-30 退役；可在 RG 间移动，不能换 subscription。"], ["lb", "Gateway Load Balancer", "透明串接第三方 NVA 的 SKU（VXLAN）。", ""], ["lb", "Public load balancer", "frontend 是 Standard public IP，internet → web tier，也能给 backend 出网（outbound rule）。", ""], ["lb", "Internal load balancer (ILB)", "frontend 是 VNet 的 private IP，web → app / db tier、on-premises 经 VPN、NVA HA ports。", "不给 backend 出网；backend 访问自己的 ILB frontend（hairpin）不支持。"], ["lb", "Frontend IP configuration", "LB 接收流量的 IP（public 或 private）。", ""], ["lb", "Backend pool", "接流量的 VM / VMSS，按 NIC 或 IP 加，同一个 VNet。", "不同 VNet 的 VM 不能进同一个 pool。"], ["lb", "Load-balancing rule", "frontend port → backend port，把流量分给 pool 里所有健康实例。", "只管 inbound。"], ["lb", "Health probe", "TCP / HTTP / HTTPS 探测，来自 168.63.129.16；HTTP(S) 只有 200 才算健康。", "NSG 和 guest firewall 都要放行；probe 失败只影响新连接。"], ["lb", "HA ports", "protocol All、port 0，一条规则均衡所有端口。", "只用于 internal Standard LB，典型 NVA 高可用。"], ["lb", "Inbound NAT rule", "frontend 某端口转到某一台 VM（如 RDP）。", "不需要 health probe。"], ["lb", "Outbound rule", "给 backend pool 做 SNAT 出网，可手动分配 port（8 的倍数）。", "只有 VM 没有自己的 public IP 时生效；idle timeout 4–120 分钟。"], ["lb", "Distribution mode / session persistence", "默认 five-tuple hash（None）；Client IP（two-tuple）；Client IP and protocol（three-tuple）。", "“同一客户端始终到同一台” → Client IP；切换不停机。"], ["lb", "SNAT exhaustion", "SNAT port 用完导致间歇性出网失败。", "根治 NAT gateway；或手动分配更多 port、加 frontend IP。"], ["lb", "Cross-region load balancer", "global tier：多个 region 的 public Standard LB 放在一个 global frontend 后面。", ""], ["ag", "Application Gateway", "regional L7（HTTP / HTTPS）负载均衡：按 URL path / host name 路由、TLS offload、WAF。", "要专用 subnet（v2 建议 /24）；frontend 可 public / private。"], ["ag", "Standard_v2 / WAF_v2", "AppGW 的两个现行 SKU；WAF 只在 WAF_v2。", "v1 已于 2026-04-28 退役；要 WAF 却选 Standard_v2 → 换。"], ["ag", "Web Application Firewall (WAF)", "防 SQL injection、XSS 等 OWASP 攻击的 L7 防火墙，AppGW（WAF_v2）和 Front Door 上有。", ""], ["ag", "Listener", "AppGW 接请求的入口：port、protocol、证书、host name；basic（所有域名）或 multi-site（按 host header）。", "multi-site 要排在 basic 前面；一个 listener 只绑一条 rule。"], ["ag", "Request routing rule", "把 listener 绑到 backend pool + backend settings；Basic 或 Path-based。", "v2 priority 1–20000（1 最高）。"], ["ag", "Path-based routing（URL path map）", "按 URL path 分到不同 pool，如 /images/* → image pool，其余 → default pool。", "完整路径转给后端；路径不同用 URL rewrite 或 override backend path。"], ["ag", "Backend settings", "AppGW 到后端的端口、协议、cookie affinity、override path。", ""], ["ag", "TLS offload / end-to-end TLS", "AppGW 解密 HTTPS 再用 HTTP 发后端（offload），或再加密发后端（end-to-end）。", "Load Balancer 做不到。"], ["ag", "Front Door", "global L7 入口：全球 web 加速、CDN、WAF。", "“全球 L7 + WAF + CDN” → Front Door。"], ["ag", "Traffic Manager", "DNS 级 global 流量分配（priority、weighted、performance、geographic），不转发流量。", "“只用 DNS 把用户导到最近 region” → Traffic Manager。"]];
+const KEY = "az104-ch4-known-v1";
+let known = new Set();
+try {
+  const v2 = localStorage.getItem(KEY);
+  if (v2) known = new Set(JSON.parse(v2));
+} catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...known])); } catch(e) {} };
+
+const ALL = CARDS.map((c, i) => ({ id: i + 1, g: c[0], t: c[1], d: c[2], r: c[3] }));
+const gName = Object.fromEntries(GROUPS.map(g => [g[0], g[1]]));
+const state = { view: "card", group: "all", q: "", shuffle: false, onlyNew: false, idx: 0, flipped: false, order: null, hideBack: false };
+
+const esc = s => s.replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+const app = document.getElementById("app");
+
+function list() {
+  let a = ALL.filter(c => (state.group === "all" || c.g === state.group)
+    && (!state.onlyNew || !known.has(c.t))
+    && (!state.q || (c.t + c.d + c.r).toLowerCase().includes(state.q)));
+  if (state.shuffle && state.view === "card") {
+    if (!state.order) { state.order = ALL.map(c => c.id).sort(() => Math.random() - .5); }
+    const pos = new Map(state.order.map((id, i) => [id, i]));
+    a = a.slice().sort((x, y) => pos.get(x.id) - pos.get(y.id));
+  }
+  return a;
+}
+
+function renderStats() {
+  document.getElementById("stats").innerHTML =
+    `<span><b>${ALL.length}</b>张卡片</span><span><b>${GROUPS.length}</b>个主题</span><span><b>${ALL.filter(c => known.has(c.t)).length}</b>已掌握</span>`;
+}
+
+function renderChips() {
+  const chips = [["all", "全部", ALL.length]].concat(GROUPS.map(g => [g[0], g[1], ALL.filter(c => c.g === g[0]).length]));
+  document.getElementById("chips").innerHTML = chips.map(c =>
+    `<button type="button" class="chip" data-g="${c[0]}" aria-pressed="${state.group === c[0]}">${esc(c[1])} · ${c[2]}</button>`).join("");
+}
+
+function renderCard() {
+  const a = list();
+  if (!a.length) { app.innerHTML = `<p class="empty">没有符合条件的卡片。</p>`; return; }
+  if (state.idx >= a.length) state.idx = 0;
+  const c = a[state.idx];
+  const k = known.has(c.t);
+  app.innerHTML = `<div class="stage">
+    <div class="pos">第 ${state.idx + 1} / ${a.length} 张 ${k ? '<span class="known-tag">· 已掌握</span>' : ""}</div>
+    <button type="button" class="card ${state.flipped ? "flipped" : ""}" id="card" aria-label="${esc(c.t)}，点击翻面">
+      <div class="inner">
+        <div class="face front" aria-hidden="${state.flipped}">
+          <span class="grp">${esc(gName[c.g])}</span><span class="num">#${c.id}</span>
+          <h2>${esc(c.t)}</h2>
+          <span class="hint">点击或按空格翻面</span>
+        </div>
+        <div class="face back" aria-hidden="${!state.flipped}">
+          <h3>${esc(c.t)}</h3>
+          <span class="lbl def">定义 / 含义</span><p>${esc(c.d)}</p>
+          <span class="lbl rel">关联 / 陷阱</span><p>${esc(c.r)}</p>
+        </div>
+      </div>
+    </button>
+    <div class="ctrls">
+      <button type="button" class="btn" data-act="prev">← 上一张</button>
+      <button type="button" class="btn" data-act="again">再看看</button>
+      <button type="button" class="btn primary" data-act="know">${k ? "取消已掌握" : "已掌握 ✓"}</button>
+      <button type="button" class="btn" data-act="next">下一张 →</button>
+    </div>
+    <div class="kbd">键盘：空格 / Enter 翻面，← → 切换，K 标记已掌握</div>
+  </div>`;
+}
+
+function renderTable() {
+  const a = list();
+  if (!a.length) { app.innerHTML = `<p class="empty">没有符合条件的卡片。</p>`; return; }
+  const top = `<div class="row" style="justify-content:flex-end;margin-bottom:4px">
+    <button type="button" class="btn" id="hideBack" aria-pressed="${state.hideBack}">${state.hideBack ? "显示全部解释" : "遮住解释（自测）"}</button></div>`;
+  const body = GROUPS.filter(g => a.some(c => c.g === g[0])).map(g => {
+    const rows = a.filter(c => c.g === g[0]);
+    return `<h2 class="grouph">${esc(g[1])}<small>${esc(g[2])} · ${rows.length} 个</small></h2>
+    <table class="${state.hideBack ? "hide-back" : ""}"><thead><tr><th>名词</th><th>定义 / 含义</th><th>关联 / 陷阱</th></tr></thead><tbody>
+    ${rows.map(c => `<tr class="${known.has(c.t) ? "k" : ""}"><td class="term"><span class="n">#${c.id}</span>${esc(c.t)}</td><td class="def">${esc(c.d)}</td><td class="rel">${esc(c.r)}</td></tr>`).join("")}
+    </tbody></table>`;
+  }).join("");
+  app.innerHTML = top + body;
+}
+
+function render() {
+  document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === state.view));
+  document.getElementById("shuffle").setAttribute("aria-pressed", state.shuffle);
+  document.getElementById("onlyNew").setAttribute("aria-pressed", state.onlyNew);
+  renderStats(); renderChips();
+  state.view === "card" ? renderCard() : renderTable();
+}
+
+function step(d) {
+  const n = list().length; if (!n) return;
+  state.idx = (state.idx + d + n) % n; state.flipped = false; render();
+  const el = document.getElementById("card"); if (el) el.focus();
+}
+function toggleKnown() {
+  const a = list(); const c = a[state.idx]; if (!c) return;
+  const wasNew = !known.has(c.t);
+  wasNew ? known.add(c.t) : known.delete(c.t); save();
+  if (wasNew && !state.onlyNew) { step(1); } else { state.flipped = false; render(); }
+}
+
+document.addEventListener("click", e => {
+  const v = e.target.closest("[data-view]"); if (v) { state.view = v.dataset.view; render(); return; }
+  const ch = e.target.closest("[data-g]"); if (ch) { state.group = ch.dataset.g; state.idx = 0; state.flipped = false; render(); return; }
+  if (e.target.closest("#card")) { state.flipped = !state.flipped; document.getElementById("card").classList.toggle("flipped", state.flipped);
+    document.querySelector(".front").setAttribute("aria-hidden", state.flipped); document.querySelector(".back").setAttribute("aria-hidden", !state.flipped); return; }
+  const act = e.target.closest("[data-act]");
+  if (act) { const t = act.dataset.act;
+    if (t === "prev") step(-1); else if (t === "next" || t === "again") step(1); else if (t === "know") toggleKnown(); return; }
+  if (e.target.closest("#shuffle")) { state.shuffle = !state.shuffle; state.order = null; state.idx = 0; state.flipped = false; render(); return; }
+  if (e.target.closest("#onlyNew")) { state.onlyNew = !state.onlyNew; state.idx = 0; state.flipped = false; render(); return; }
+  if (e.target.closest("#hideBack")) { state.hideBack = !state.hideBack; render(); return; }
+  const cell = e.target.closest(".hide-back td.def, .hide-back td.rel"); if (cell) { cell.classList.toggle("show"); }
+});
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); state.idx = 0; state.flipped = false; render(); });
+document.addEventListener("keydown", e => {
+  if (state.view !== "card" || e.target.matches("input")) return;
+  if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  else if (e.key === "k" || e.key === "K") { toggleKnown(); }
+  else if ((e.key === " " || e.key === "Enter") && !e.target.closest("button")) { e.preventDefault(); document.getElementById("card")?.click(); }
+});
+render();
+}
+</script>
+</body>
+</html>
