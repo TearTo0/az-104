@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>AZ-104 第三章概念索引</title>
+<meta name="claude:search" content="AZ-104 chapter 3 study notes, compute: ARM templates, Bicep, virtual machines, VM sizes, managed disks, encryption at host, availability sets and zones, VMSS, ACR, ACI, Container Apps, App Service plans, custom domains, TLS, deployment slots, backup, VNet integration">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#00463c; --lime:#e6f5c8; --coral:#ff6f59;
+  --bg:#f6f8f4; --surface:#ffffff; --ink:#14211e; --muted:#55645f; --line:#d9e2dc; --soft:#eef3ee;
+  --term:#00664f; --term-line:#7fb7a5; --tip-bg:#ffffff; --shadow:0 12px 32px rgba(0,40,30,.18);
+  --d-edge:#8aa39a; --d-a:#00664f; --d-b:#d9573f; --d-tint:#eef3ee;
+}
+[data-theme="dark"]{
+  --bg:#0d1513; --surface:#15211e; --ink:#e8efe9; --muted:#9db0a8; --line:#2a3a35; --soft:#1c2a26;
+  --term:#b9e48a; --term-line:#5f8a6f; --tip-bg:#1b2925; --shadow:0 12px 32px rgba(0,0,0,.55);
+  --d-edge:#6f8780; --d-a:#9fd6b0; --d-b:#ff8f7c; --d-tint:#1c2a26;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    --bg:#0d1513; --surface:#15211e; --ink:#e8efe9; --muted:#9db0a8; --line:#2a3a35; --soft:#1c2a26;
+    --term:#b9e48a; --term-line:#5f8a6f; --tip-bg:#1b2925; --shadow:0 12px 32px rgba(0,0,0,.55);
+    --d-edge:#6f8780; --d-a:#9fd6b0; --d-b:#ff8f7c; --d-tint:#1c2a26;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+header{background:var(--brand);color:#fff;padding:30px 20px 24px}
+header .in{max-width:1180px;margin:0 auto}
+header h1{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-size:clamp(26px,5vw,40px);margin:0 0 6px;line-height:1.2}
+header p{margin:0;color:var(--lime);max-width:760px}
+header a{color:#fff}
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1180px;margin:0 auto;padding:8px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;color:var(--ink)}
+.btn[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.bar .info{color:var(--muted);font-size:14px;margin-left:auto}
+.layout{max-width:1180px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px}
+nav.toc{position:sticky;top:70px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;padding:20px 0;font-size:14px}
+nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:5px 8px;border-radius:6px;line-height:1.4}
+nav.toc a:hover{background:var(--soft);color:var(--ink)}
+nav.toc a.l2{color:var(--ink);font-weight:600;margin-top:10px}
+nav.toc a.l3{padding-left:20px}
+main{padding:10px 0 80px;min-width:0}
+main h2{font-family:"Inter Tight",sans-serif;font-size:26px;margin:44px 0 10px;padding-top:6px;border-top:3px solid var(--brand)}
+main h3{font-family:"Inter Tight",sans-serif;font-size:20px;margin:30px 0 8px;padding-left:10px;border-left:4px solid var(--coral)}
+main p{margin:10px 0}
+main ul,main ol{padding-left:22px;margin:8px 0}
+main li{margin:4px 0}
+main strong{color:var(--ink);font-weight:600}
+main a{color:var(--term)}
+main code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:5px;word-break:break-all}
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;background:var(--surface);border:1px solid var(--line);font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--soft);font-weight:600}
+figure.diagram{margin:18px 0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+figure.diagram svg{width:100%;height:auto;display:block;font-family:Inter,"PingFang SC",sans-serif}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+/* hover terms */
+.term{color:inherit;border-bottom:1.5px dotted var(--term-line);cursor:help;border-radius:2px}
+.term:hover,.term.on{background:var(--soft);color:var(--term);border-bottom-style:solid}
+#tip{position:fixed;z-index:50;max-width:min(420px,calc(100vw - 24px));background:var(--tip-bg);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:10px;box-shadow:var(--shadow);padding:12px 14px;font-size:14px;line-height:1.6;display:none}
+#tip.show{display:block}
+#tip .g{font-size:12px;color:var(--muted)}
+#tip h4{font-family:"Inter Tight",sans-serif;font-size:17px;margin:2px 0 8px}
+#tip .lbl{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:5px;margin:2px 0 3px}
+#tip .lbl.d{background:var(--lime);color:#00463c}
+#tip .lbl.r{background:var(--coral);color:#fff;margin-top:8px}
+#tip p{margin:0}
+/* flow refs */
+.flowrefs{margin-left:6px;white-space:normal}
+.fref{display:inline-block;font-size:11.5px;line-height:1.5;padding:0 6px;margin:0 3px 0 0;border-radius:999px;background:var(--lime);color:#00463c !important;text-decoration:none;font-weight:600;vertical-align:1px}
+.fref:hover{background:var(--coral);color:#fff !important}
+:target{background:color-mix(in srgb,var(--coral) 16%,transparent);outline:2px solid var(--coral);outline-offset:3px;border-radius:4px;scroll-margin-top:80px}
+li:target,p:target,tr:target{animation:flash 1.6s ease-out 1}
+@keyframes flash{from{background:color-mix(in srgb,var(--coral) 45%,transparent)}}
+@media (prefers-reduced-motion: reduce){li:target,p:target,tr:target{animation:none}}
+/* glossary */
+.gloss h3{border-left-color:var(--brand)}
+.gloss .terms{display:flex;flex-wrap:wrap;gap:8px 14px;margin:6px 0 4px}
+.gloss .terms .term{font-weight:500}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  nav.toc{display:none}
+}
+</style>
+</head>
+<body>
+<style>
+.sitenav{background:#00352d;color:#e6f5c8;font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.4}
+.sitenav .sn-in{max-width:1180px;margin:0 auto;padding:6px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sitenav .sn-t{font-weight:700;margin-right:8px;color:#fff;white-space:nowrap}
+.sitenav a{color:#e6f5c8;text-decoration:none;padding:8px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+.sitenav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.sitenav a[aria-current="page"]{background:#e6f5c8;color:#00352d;font-weight:600}
+.sitenav a:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+</style><nav class="sitenav" aria-label="站点导航"><div class="sn-in"><span class="sn-t">AZ-104 第三章</span><a href="../index.html">首页</a><a href="flows.html">流程图</a><a href="notes.html">学习笔记</a><a href="glossary.html" aria-current="page">概念索引</a><a href="flashcards.html">Flash cards</a></div></nav>
+<header><div class="in">
+  <h1>第三章概念索引</h1>
+  <p>flash cards 里的全部 136 个概念，按关联顺序分成 12 组。鼠标停在名词上（手机上点一下）查看定义和陷阱。</p>
+</div></header>
+<div class="bar"><div class="in">
+  <span class="info" id="info"></span>
+</div></div>
+<div class="layout">
+  <nav class="toc" aria-label="目录"><a class="l3" href="#g-ar">① ARM template 与 Bicep</a><a class="l3" href="#g-vm">② VM 创建与连接</a><a class="l3" href="#g-sz">③ VM size</a><a class="l3" href="#g-dk">④ Disk 与 encryption</a><a class="l3" href="#g-av">⑤ Availability</a><a class="l3" href="#g-mv">⑥ 移动 VM</a><a class="l3" href="#g-ss">⑦ VM Scale Sets</a><a class="l3" href="#g-cr">⑧ Container 与 ACR</a><a class="l3" href="#g-ci">⑨ ACI 与 Container Apps</a><a class="l3" href="#g-ap">⑩ App Service plan 与 scaling</a><a class="l3" href="#g-sl">⑪ Custom domain、TLS、slot</a><a class="l3" href="#g-nw">⑫ App Service backup 与网络</a></nav>
+  <main id="content">
+<section class="gloss" id="glossary"><div id="glist"></div></section>
+  </main>
+</div>
+<div id="tip" role="tooltip"></div>
+<script>
+{
+const DATA = {"groups": [["ar", "① ARM template 与 Bicep", "怎么声明式地建"], ["vm", "② VM 创建与连接", "IaaS 你管什么"], ["sz", "③ VM size", "选多大的机器"], ["dk", "④ Disk 与 encryption", "数据放哪、怎么加密"], ["av", "⑤ Availability", "扛住哪一级故障"], ["mv", "⑥ 移动 VM", "换 RG、subscription、region"], ["ss", "⑦ VM Scale Sets", "自动加减台数"], ["cr", "⑧ Container 与 ACR", "image 放在哪"], ["ci", "⑨ ACI 与 Container Apps", "不管 VM 跑 container"], ["ap", "⑩ App Service plan 与 scaling", "code 跑在哪组机器"], ["sl", "⑪ Custom domain、TLS、slot", "上线和换版"], ["nw", "⑫ App Service backup 与网络", "备份和流量方向"]], "cards": [["ar", "ARM template", "JSON 格式的 declarative template，描述要部署的最终状态，交给 Azure Resource Manager 执行；必须有 $schema、contentVersion、resources。", "上限 256 parameter、256 variable、800 resource、64 output。"], ["ar", "Bicep", "比 JSON 简洁的 ARM DSL，部署时先 transpile 成 ARM JSON；引用 symbolic name 自动推断依赖，没有 state file。", "新 resource type 和 API version 发布当天就能用；Bicep 用 targetScope 指定 scope，默认 resourceGroup。"], ["ar", "Declarative vs imperative", "Declarative（ARM、Bicep、Terraform）写最终状态，idempotent，可重复部署；imperative（PowerShell、CLI 脚本）写步骤，半路失败不能直接重跑。", "所有方式都走 ARM，所以 RBAC 和 Azure Policy 对每种方式都生效。"], ["ar", "parameters / param", "部署时传入的值，可设 defaultValue、allowedValues、min/max；类型 string、securestring、int、bool、object、secureObject、array。", "密码用 securestring 或 Bicep 的 @secure()，不会出现在部署记录里。"], ["ar", "variables / var", "template 内部计算出的值，不能在部署时传入。", "要“部署时可改”就用 parameter，不是 variable。"], ["ar", "resources", "要部署的 resource 列表，必填 type、apiVersion、name；可选 condition、dependsOn、copy、location、tags。", "读 template 题先数 resources 里有几个、type 是什么。"], ["ar", "outputs / output", "部署完成后返回的值，例如 resource ID 或 endpoint。", "最多 64 个 output。"], ["ar", "dependsOn", "ARM JSON 里显式声明部署顺序。", "Bicep 引用 symbolic name 时自动推断依赖，一般不用写。"], ["ar", "copy", "在 ARM 里循环创建多个同类 resource，默认并行。", "Bicep 里用 for 循环。"], ["ar", "condition", "resource 的布尔条件，false 就不部署这个 resource。", "Complete 模式下 condition 为 false 的 resource 也会被删。"], ["ar", "Template function", "ARM 表达式里的函数，如 [parameters('x')]、[variables('y')]、[resourceGroup().location]、[uniqueString(resourceGroup().id)]。", "uniqueString 常用来生成全局唯一的 storage account 名。"], ["ar", "Parameter file", "把一组 parameter 值放进单独的 JSON / .bicepparam 文件，同一份 template 配不同环境。", "dev 和 prod 只换 parameter file，不改 template。"], ["ar", "Deployment scope", "部署目标层级：resource group、subscription、management group、tenant。", "az deployment group create 是 RG 级，az deployment sub create 是 subscription 级。"], ["ar", "Incremental mode", "默认部署模式：只新增或修改 template 里的 resource，RG 里其他 resource 不动。", "重新部署已有 resource 会套用全部属性，template 没写的属性回到默认值。"], ["ar", "Complete mode", "RG 里 template 没写的 resource 会被删除。", "RG 有 lock 时不删；只能用在 root template；subscription 级和 portal 不支持；Microsoft 改推荐 deployment stacks。"], ["ar", "What-if", "部署前预览会创建、修改、删除哪些 resource。", "Complete 模式前一定先跑 what-if。"], ["ar", "Export template", "从 RG / resource 导出当前状态（可选部分 resource，ARM 或 Bicep），或从 deployment history 保存原 template（只有 ARM JSON，带 parameter）。", "RG 超过 200 个 resource 不能导出；导出的值大多写死，要清理。"], ["ar", "az bicep decompile / build", "decompile 把 ARM JSON 转成 Bicep（尽力而为，可能要手改）；build 把 Bicep 编译成 ARM JSON。", "已有同名 .bicep 要加 --force。"], ["ar", "Linked / nested template", "linked template 用 URI（如带 SAS 的 blob）引用另一份 template；nested 直接写在主 template 里。Bicep 用 module。", "linked / nested template 只能 Incremental。"], ["ar", "Template spec", "把 template 存成带版本的 Azure resource，有 read 权限就能部署复用。", "比把 template 放 storage + SAS 更好管权限。"], ["ar", "Deployment stacks", "把一组 resource 作为整体管理，可以删除不再声明的 resource，并可阻止修改。", "Microsoft 推荐用它替代 Complete mode 删资源。"], ["vm", "IaaS 责任分担", "VM 是 IaaS：Microsoft 管 host、hypervisor、物理存储和网络；你管 OS patch、antivirus、backup、DR、OS 防火墙。", "PaaS（App Service）连 OS 也由 Microsoft 管。"], ["vm", "Azure Hybrid Benefit", "用已有的 Windows Server / SQL Server license（带 Software Assurance）在 Azure 上省 license 费。", "题目说“已有 license 想省钱”→ Hybrid Benefit；reserved instance 省的是 compute。"], ["vm", "Azure Bastion", "部署在 VNet 的 AzureBastionSubnet 里，浏览器经 HTTPS 443 RDP / SSH 到没有 public IP 的 VM，可服务 peered VNet。", "“不暴露 public IP 也能 RDP”→ Bastion。"], ["vm", "Just-in-time VM access", "Defender for Servers 的功能，按需临时开放 3389 / 22，到时自动关。", "需要 Defender for Servers Plan 2。"], ["vm", "RDP / SSH", "Windows 用 RDP（3389），Linux 用 SSH（22）。", "只放行自己的 public IP，或用 Bastion。"], ["vm", "Generation 2 / Trusted launch", "Gen2 用 UEFI、GPT，OS disk 可超过 2 TB；Trusted launch 提供 Secure Boot 和 vTPM，新 VM 默认。", "Gen1 是 BIOS / MBR，转 Gen2 通常要重建。"], ["vm", "Spot VM", "用 Azure 空闲容量的低价 VM，会被 evict；eviction policy 选 Deallocate 或 Delete，可设 max price。", "只适合能中断的工作，不能放 production 关键负载。"], ["vm", "Stopped vs Stopped (deallocated)", "在 OS 里关机是 Stopped，仍收 compute 费；portal / CLI 的 Stop 或 auto-shutdown 是 deallocated，不收 compute 费，dynamic public IP 释放。", "disk 在两种状态下都收费。"], ["vm", "Auto-shutdown", "每天定时把 VM deallocate 省钱。", "没有自带的自动开机；定时开机用 Start/Stop VMs v2、Automation 或 Logic Apps。"], ["vm", "VM extension", "部署后在 VM 里执行配置的小程序：Custom Script Extension 跑脚本，VMAccess 重置密码或 SSH key。", "Run Command 直接在 VM 里执行命令，适合排障。"], ["vm", "Run Command", "从 portal / CLI 在 VM 里直接运行脚本，不需要网络登录。", "RDP 连不上时用来排障。"], ["vm", "Boot diagnostics / Serial console", "Boot diagnostics 看启动截图和日志；Serial console 在 VM 网络坏了时用文本控制台登录。", "都是 VM 起不来时的排障工具。"], ["vm", "Redeploy", "把 VM 迁到新的 host 重新启动，解决 host 层问题。", "temp disk 数据会丢，dynamic IP 可能变。"], ["vm", "Azure Monitor Agent", "装在 VM 里收集 guest OS 指标和日志。", "host metrics（CPU、network、disk）不用 agent。"], ["vm", "Azure Update Manager", "管理 Azure VM 和 Arc-enabled server 的 OS 更新，取代已退役的 Automation Update Management。", "automatic VM guest patching 在 off-peak 按 availability 顺序装 critical 和 security patch。"], ["vm", "IMDS", "Instance Metadata Service，VM 里访问 169.254.169.254 不用认证就能读 size、region、zone、tags，也用来拿 managed identity token。", "只能从 VM 内部访问。"], ["vm", "Service healing / memory-preserving update", "host 故障时 Azure 自动把 VM 在别的 host 重启；平台更新多用 memory-preserving update（冻结几秒到 30 秒）或 live migration。", "单台 VM 仍会受影响，要高可用就多台 + availability set / zone。"], ["sz", "VM size 命名", "family + 子 family + vCPU 数 + feature 字母 + 版本，例如 Standard_D4ads_v5。", "a = AMD，p = ARM，d = 有 temp disk，s = 支持 Premium storage。"], ["sz", "vCPU : 内存 比例", "F 1:2（compute），D 1:4（general），E 1:8（memory）。", "按 workload 形状选 family，再选大小。"], ["sz", "B-series（burstable）", "平时只保证 baseline，用不完的 CPU 攒成 credit，忙时 burst；credit 用完降回 baseline。", "看 CPU Credits Remaining metric；长期高负载不要用 B。"], ["sz", "Constrained vCPU", "隐藏一部分 vCPU 的 size，内存和存储不变，用来省按核算的 license。", "价格和完整 size 一样，省的是软件 license。"], ["sz", "VM family", "A 入门；B burstable；D 通用；F compute；E / M memory；L storage；NC / ND / NV GPU；HB / HC / HX HPC。", "超大内存（SAP HANA）→ M；高磁盘吞吐 → L；AI / 图形 → N。"], ["sz", "Resize", "改 size 会 restart；目标 size 在当前 hardware cluster 有 → running 时就能改；没有 → 先 deallocate；在 availability set 里 → deallocate 整个 set。", "resize 是 vertical scaling，要停机；多台小 VM 可以 scale out。"], ["sz", "Azure Dedicated Host", "整台物理 host 给你一个客户，按 host 计费，只能放同一 series 的 VM。", "合规要求不与他人共用物理机、按物理核授权 → Dedicated Host。"], ["sz", "Reserved instance vs capacity reservation", "Reserved instance 是 1 / 3 年承诺换折扣；capacity reservation 保证某 region / zone 有容量。", "要“保证能开出机器”→ capacity reservation。"], ["dk", "Managed disk", "Azure 管理的 VM disk（OS disk、data disk），存在 Azure Storage，默认 LRS，也可 ZRS。", "只能扩容不能缩小，扩容后要在 OS 里扩 partition。"], ["dk", "Temp disk", "host 本地的临时盘（Windows D:、Linux /dev/sdb），只放 page file、tempdb。", "deallocate、resize、redeploy、host 故障后数据丢失；没有 d 的 size 没有 temp disk。"], ["dk", "Ephemeral OS disk", "OS 放在 host 的 cache 或 temp 空间，不付 managed disk 费，延迟低。", "deallocate 后 OS 状态丢失，适合 VMSS、AKS node。"], ["dk", "Host caching", "disk 的 host cache 设置：ReadOnly、ReadWrite、None。", "Ultra Disk 和 Premium SSD v2 不支持 caching。"], ["dk", "Ultra Disk", "最高性能 managed disk：64 TiB、400,000 IOPS、10,000 MB/s，按 GiB 和 IOPS / 吞吐分别设。", "不能当 OS disk；只支持 LRS，不支持 ZRS 和 availability set。"], ["dk", "Premium SSD v2", "64 TiB、80,000 IOPS、2,000 MB/s，IOPS 和吞吐可单独调，24 小时内最多改 4 次。", "不能当 OS disk，不支持 host caching。"], ["dk", "Premium SSD", "production 用的固定档位 SSD（P1–P80），最大 32 TiB、20,000 IOPS。", "单台 VM 要 99.9% SLA，所有 disk 至少 Premium SSD。"], ["dk", "Standard SSD / Standard HDD", "Standard SSD 适合 web server、dev / test；Standard HDD 适合 backup、不常访问。", "Standard HDD 2028-09-08 退役。"], ["dk", "Snapshot", "单个 disk 的 point-in-time 副本。", "要整台 VM 的一致备份用 Azure Backup。"], ["dk", "Azure Compute Gallery", "存放和分享 image：gallery → image definition → image version → 每个 region 的 replica。", "可以用 RBAC、direct share 或 community gallery 分享。"], ["dk", "Server-side encryption（SSE）", "所有 managed disk 默认开启的静态加密，platform-managed key 或 customer-managed key（Key Vault + disk encryption set）。", "SSE 不覆盖 temp disk。"], ["dk", "Encryption at host", "在 host 上加密，额外覆盖 temp disk、ephemeral OS disk 和 disk cache。", "先 register EncryptionAtHost feature；已有 VM 开关都要 deallocate；和 ADE 互斥。"], ["dk", "Azure Disk Encryption（ADE）", "在 OS 内用 BitLocker（Windows）或 DM-Crypt（Linux）加密，key 放 Key Vault。", "开过 ADE 的 VM 不能再开 encryption at host。"], ["av", "Availability set", "把 VM 分散到同一 datacenter 的不同 fault domain 和 update domain，2 台以上 SLA 99.95%。", "只能在创建 VM 时选；已有 VM 要删掉（保留 disk）重建；一个 set 只放一种 workload。"], ["av", "Fault domain", "共享电源和网络交换机的一组 rack；availability set 最多 3 个。", "managed disk 的 fault domain 在有些 region 只有 2 个。"], ["av", "Update domain", "Microsoft 做 host 维护的批次，一次只重启一个 UD，之后给 30 分钟恢复；availability set 最多 20 个。", "VM 比 UD 多时轮着放，第 6 台和第 1 台同一个 UD（5 个 UD 时）。"], ["av", "Availability zone", "region 内有独立电源、冷却、网络的 datacenter，支持的 region 有 3 个；VM 分布在 2 个以上 zone SLA 99.99%。", "logical zone 编号在每个 subscription 对应的物理位置可能不同；AZ 不是 DR。"], ["av", "Zonal vs zone-redundant", "zonal 服务固定在一个 zone（VM、managed disk、NAT Gateway）；zone-redundant 自动跨 zone（ZRS、Standard LB、Standard public IP）。", "一台 VM 放进某个 zone 本身不提高可用性。"], ["av", "VM SLA", "单台 VM 全 Premium SSD 99.9%；availability set 99.95%；跨 zone 99.99%。", "另一个 region 是 DR，不算 SLA。"], ["av", "Proximity placement group", "把 VM 放在物理上靠近的位置，降低延迟。", "AZ 不保证低延迟，要低延迟用 PPG。"], ["av", "Azure Site Recovery", "把 VM 复制到另一个 region（或 zone），故障时 failover，是 DR 方案。", "防整个 region 故障 → Site Recovery。"], ["mv", "Resource move", "把 resource 移到另一个 resource group 或同 tenant 的 subscription，region 不变，resource ID 改变。", "源和目标 RG 被锁最长 4 小时（现有资源照常运行）；一次最多 800 个 resource。"], ["mv", "跨 subscription move", "两个 subscription 必须同一 Entra tenant；VM 和 disk、NIC、public IP 等依赖一起移；目标要先 register resource provider。", "role assignment 不跟着走；RG 本身不能移到别的 subscription。"], ["mv", "Move 权限", "源 RG 要 moveResources/action，目标 RG 要 resourceGroups/write。", "Read-only lock 会挡 move，Delete lock 不挡。"], ["mv", "Azure Resource Mover", "跨 region 移动 VM 等 resource：Prepare → Initiate move → Commit 或 Discard → Delete source，底层用 Site Recovery 复制。", "需要 subscription Owner；initiate 时停机几分钟。"], ["mv", "Commit / Discard", "Resource Mover 的最后一步：Commit 完成移动，Discard 撤回（用于测试）。", "Commit 之后再删源 resource。"], ["ss", "Virtual Machine Scale Sets（VMSS）", "用一个 VM model 批量生成 instance，按 metric 或 schedule 自动 scale out / in；scale set 本身不收费。", "resize 会停机，scale set 靠加台数。"], ["ss", "Orchestration mode", "Flexible（推荐，instance 是普通 VM，可混合 size / OS / Spot，可加入已有 VM，最多 1,000）或 Uniform（相同 instance，有 FD 保证时 100）。", "创建后不能改，选错只能重建。"], ["ss", "Autoscale rule", "metric、time aggregation、operator、threshold、duration、action、cooldown 组成的扩缩规则。", "任意一条 scale-out rule 满足就扩，全部 scale-in rule 满足才缩；只配 scale-out 永远不缩。"], ["ss", "Cooldown", "一次 scale 后等待的时间，默认 5 分钟，避免连续动作。", "每个 scale set 最多 20 条 rule。"], ["ss", "Flapping", "scale-out 和 scale-in 阈值太近，来回扩缩。", "例如 70% 扩、60% 缩，要拉开间距。"], ["ss", "Schedule-based / predictive autoscale", "schedule 按时间调整（上班、月底）；predictive 按历史 CPU 预测，至少 7 天历史数据。", "可预测的高峰用 schedule。"], ["ss", "Upgrade policy", "model 改了以后怎么更新 instance：Automatic、Rolling（分批，失败超过阈值就停）、Manual。", "Manual 要自己逐台 upgrade。"], ["ss", "Automatic instance repair", "配合 Application Health extension 或 LB health probe，自动替换不健康的 instance。", "Automatic OS image upgrade（Uniform）一次最多 20%。"], ["cr", "Container", "虚拟化 OS，共享 host kernel，用 namespace 和 cgroup 隔离，秒级启动。", "VM 虚拟化硬件，每台要完整 guest OS。"], ["cr", "Container image / layer", "由只读 layer 叠成，Dockerfile 描述（FROM、RUN、COPY）；运行时加可写 layer，删 container 就没了。", "container 不在线 patch，重新 build image 再部署。"], ["cr", "Azure Container Registry（ACR）", "私有 image registry，存 Docker / OCI image 和 Helm chart，地址 <name>.azurecr.io，名字全局唯一。", "push 前用 registry 名打 tag：myreg.azurecr.io/app:v1。"], ["cr", "ACR SKU", "Basic 10 GiB、Standard 100 GiB、Premium 500 GiB 包含存储；SKU 可随时升降，不停机。", "geo-replication、private endpoint、IP rule、customer-managed key 只有 Premium；降级前先删 geo-replication。"], ["cr", "Geo-replication（ACR）", "把 registry 复制到多个 region，就近拉 image。", "只有 Premium。"], ["cr", "ACR 认证", "个人 az acr login（Entra）；服务用 managed identity 或 service principal；admin user 默认关闭；repository-scoped token 限定 repository。", "不要用 admin user。"], ["cr", "AcrPull / AcrPush", "ACR 的 RBAC role：AcrPull 拉，AcrPush 推 + 拉，AcrDelete 删除。", "给 ACI、AKS、App Service 拉 image 的 managed identity AcrPull，不给 Contributor。"], ["cr", "ACR Tasks", "az acr build 在 Azure 里 build 并 push，不需要本地 Docker；可由 Git commit、base image 更新或定时触发。", "“没装 Docker 也要 build”→ az acr build。"], ["cr", "Defender for Containers", "在 push 时扫描 image 漏洞等 container 安全功能。", "属于 Microsoft Defender for Cloud。"], ["ci", "Azure Container Instances（ACI）", "不管 VM 直接跑 container，按秒计费；部署单位是 container group。", "不能 autoscale，高可用要自己多建 group。"], ["ci", "Container group", "同一 host 上共享生命周期、资源、本地网络和 volume 的一组 container，用 localhost 互访，类似 pod。", "multi-container group 只支持 Linux。"], ["ci", "YAML vs ARM（ACI）", "只有 container 用 YAML 部署更简洁；还要建其他 resource（如 file share）用 ARM template；az container export 导出 YAML。", "Windows 一个 group 只能一个 container。"], ["ci", "Restart policy", "Always（默认，web server）、OnFailure（失败才重启）、Never（跑完就停）。", "batch job 用 Never 或 OnFailure，默认 Always 会一直重启。"], ["ci", "DNS name label", "ACI group 的公开域名 <label>.<region>.azurecontainer.io，和 public IP 一起在删 group 时释放。", "端口要在 group 和 container 上都暴露。"], ["ci", "ACI volume", "Azure file share（持久化）、secret、emptyDir、gitRepo。", "要保留数据 → 挂 Azure file share。"], ["ci", "Azure Container Apps", "serverless container 平台，底层是托管的 Kubernetes；按 HTTP、TCP、KEDA event 自动扩缩，可缩到 0，用 revision 做版本和分流。", "“autoscale、按 queue 长度扩、没流量不花钱”→ Container Apps。"], ["ci", "Container Apps environment", "Container Apps 的安全边界，决定 region、VNet、Log Analytics，可选 zone redundant，里面放多个 app。", "层级：environment → app → revision → replica。"], ["ci", "Workload profile", "Consumption（按用量）或 Dedicated（固定硬件，如 4 cores / 16 GB）。", "要固定硬件或 GPU → Dedicated。"], ["ci", "Ingress（Container Apps）", "关闭、internal（environment / VNet 内）或 external（internet），内置 HTTPS。", "关掉 ingress 又没 custom rule，缩到 0 后起不来。"], ["ci", "Scale rule（Container Apps）", "HTTP（并发请求，默认 10）、TCP（并发连接，portal 不能配）、Custom（KEDA scaler）。", "任意一条满足就扩；CPU / memory rule 不能缩到 0。"], ["ci", "KEDA", "Kubernetes event-driven autoscaling，按 Queue、Service Bus、Event Hubs、Kafka 等事件扩缩。", "认证用 secret 或 managed identity。"], ["ci", "Replica", "Container Apps 里 revision 的运行副本；min 默认 0，max 默认 10，最多 1,000。", "缩到 0 不收用量费；最后一个 replica 缩到 0 前有 300 秒 cooldown。"], ["ci", "Revision", "Container App 不可变的版本快照；改 image 或 scale rule 就生成新 revision。", "multiple revision mode 可按百分比分流做 blue-green、canary。"], ["ci", "Dapr", "Container Apps 内置的分布式运行时，提供服务调用、状态、pub/sub。", "AZ-104 只需知道它内置在 Container Apps。"], ["ci", "AKS", "Azure Kubernetes Service，完整 Kubernetes，control plane 托管，node pool 是你的 VMSS。", "需要完整 Kubernetes 控制 → AKS；只要简单自动扩缩 → Container Apps。"], ["ap", "App Service", "PaaS web 平台，只管 code 和配置，OS 由 Microsoft 管。", "app 名全局唯一（<app>.azurewebsites.net）；ASP.NET（.NET Framework）只能 Windows。"], ["ap", "App Service plan", "一组 compute instance，决定 region、OS、pricing tier、instance 数；plan 里所有 app 和 slot 共享 instance。", "app 必须和 plan 同 region、同 OS；Basic 起按 instance 收费，app 停了也收。"], ["ap", "Pricing tier", "Free / Shared（共享 VM）→ Basic → Standard → Premium v3/v4 → IsolatedV2；tier 决定功能和上限。", "custom domain + TLS 从 Basic；slot 和 autoscale 从 Standard。"], ["ap", "IsolatedV2 / App Service Environment", "在你的 VNet 里单租户运行的 App Service，最多 100 instance。", "本来就在 VNet 里，不需要 VNet integration。"], ["ap", "Scale up vs scale out", "Scale up 换更高 tier 或更大 instance；scale out 加 instance 数，对 plan 里所有 app 生效。", "同 plan 的 app 一起扩，成本也一起涨。"], ["ap", "Rules-based autoscale", "Standard 起，用 Azure Monitor autoscale 按 metric、schedule 或 Application Insights 指标扩缩。", "多个 profile 冲突时取结果大的。"], ["ap", "Automatic scaling", "Premium v2 起，平台按 HTTP 负载自动加减，可设 always-ready 和 prewarmed instance。", "不用写 rule。"], ["ap", "Instance 上限", "Basic 3（手动）、Standard 10、Premium v3 30、IsolatedV2 100。", "超过 10 台 → 至少 Premium。"], ["ap", "Apps per plan", "每个 plan 能放的 app 数有上限（B1 / S1 8 个、P1v3 16 个、P3v3 64 个），活动 slot 也算。", "app 吃资源、要单独 scale 或换 region → 拆到新 plan。"], ["sl", "Custom domain 映射", "root domain 用 A record + TXT asuid；subdomain 用 CNAME（指向 azurewebsites.net）+ TXT asuid.<sub>；wildcard 用 CNAME。", "root domain 不能用 CNAME；Free 不支持 custom domain；只支持 public DNS。"], ["sl", "TXT asuid", "值是 domain verification ID，证明域名归你，防 subdomain takeover；可先只加 TXT 预验证。", "不是必须但强烈建议。"], ["sl", "App Service managed certificate", "免费的 TLS 证书，自动续期。", "不支持 wildcard、不能导出、不支持 private DNS 和 ASE，不能配 Traffic Manager。"], ["sl", "App Service certificate", "Azure 购买和管理的证书，存 Key Vault，可导出、可自动续期，支持 wildcard。", "要 wildcard → App Service certificate、Key Vault 或自己上传。"], ["sl", "TLS binding", "把证书绑到 custom domain：SNI SSL 或 IP SSL（IP SSL 要 Standard）。", "绑证书要 Basic 起；只映射域名不绑证书 → 浏览器报错。"], ["sl", "Private / public certificate", "private certificate 是带密码 PFX，含完整链、server authentication EKU；public certificate 只给代码访问远程资源用。", "public certificate 不能保护 custom domain。"], ["sl", "Key Vault 证书导入", "给 Microsoft.Web resource provider Key Vault 读权限（Key Vault Certificate User）后导入；续期后 24 小时内同步。", ""], ["sl", "Deployment slot", "同一 plan 里有自己 hostname（<app>-<slot>.azurewebsites.net）的 app 实例；Standard 5 个，Premium / Isolated 20 个。", "新 slot 没内容，可 clone 配置；slot 和 production 共享 instance。"], ["sl", "Swap", "把源 slot 预热后和目标 slot 交换 routing，不停机，可再 swap 回滚。", "custom domain、TLS、scale、IP restrictions、managed identity 等不跟着 swap。"], ["sl", "Deployment slot setting（sticky）", "勾选后 app setting 或 connection string 留在原 slot，不跟着 swap。", "staging 和 production 连不同数据库 → 标 slot setting。"], ["sl", "Swap with preview", "先把目标 slot 配置套到源 slot 测试，再 Complete 或 Cancel。", "开了 site authentication 不能用。"], ["sl", "Auto swap", "推代码到源 slot 后自动 swap 到 production。", "Linux web app 和 Web App for Containers 不支持。"], ["sl", "Traffic %（routing）", "给 slot 分 0–100% 流量测试，用 x-ms-routing-name cookie 粘住用户。", "?x-ms-routing-name=staging 手动进入 slot。"], ["nw", "Automatic backup", "Basic 起自动开启，每小时、最多 30 GB、保留 30 天，不能改也不能停。", "和 app 同一 datacenter，不能当 DR；不能下载。"], ["nw", "Custom backup", "Basic 起，要 storage account（SAS 授权），最短 2 小时、每天 12 次，保留 0–30 天或永久，最多 10 GB（database 4 GB）。", "可带 linked database（2028-03-31 停止）；超限用 partial backup 排除文件。"], ["nw", "Backup 内容", "/home 下的 app 文件；不含 run-from-ZIP、挂载的 Azure Files，以及网络、认证、managed identity、custom domain、TLS、scale、slot 设置。", "Basic 只能备份和还原 production slot。"], ["nw", "Restore（App Service）", "还原到同一个 app、新 app 或新 slot；同 subscription 可跨 region。", "目标会停，所以先还原到 slot 再 swap。"], ["nw", "VNet integration", "outbound：app 访问 VNet 里或经 VNet 到 on-premises 的 resource；Basic 起，同 region，用 delegate 给 Microsoft.Web/serverFarms 的空 subnet（最小 /28，建议 /26）。", "不能让别人通过 private IP 访问 app；plan 最多 2 个，app 1 个。"], ["nw", "Route all", "VNet integration 的设置，开启后所有出站流量进 VNet，NSG、UDR、NAT Gateway、Firewall 才管得到 internet 流量。", "关闭时只有 RFC 1918 私网流量走 VNet。"], ["nw", "Private endpoint（App Service）", "inbound：给 app 一个 VNet 里的 private IP，可同时关闭 public access。", "只让私网访问 app → private endpoint。"], ["nw", "Access restrictions", "inbound allow / deny 列表（IP、service tag、subnet service endpoint），按 priority 匹配；main site 和 SCM 分开设。", "对经 private endpoint 进来的流量不生效。"], ["nw", "Hybrid Connections", "经 Azure Relay 访问 on-premises 的单个 host:port，不需要 VPN。", "outbound 方向。"]], "aliases": {"0": ["Standard load balancer", "Standard public IP", "Standard 或 Basic", "Basic LB", "Basic 及以上", "Basic 起", "Standard 起", "Standard 及以上", "Premium storage", "Premium 和 Isolated", "Premium / Isolated", "Premium SSD 或更好", "Basic 只能", "Standard 5", "Basic 3", "Standard 10", "Standard（burs", "plan 是 parent", "environment variables", "Environment variables", "image 来源", "base image", "Flexible Server", "Flexible（推荐）", "Uniform（所有", "Rolling（分批", "Spot 和普通", "slot URL", "container image", "image + scale rule"], "1": ["ARM templates", "ARM template", "ARM JSON"], "2": ["Bicep"], "3": ["Declarative vs imperative", "infrastructure as code", "declarative", "imperative", "idempotent"], "4": ["parameters / param", "allowedValues", "defaultValue", "securestring", "parameters"], "5": ["variables / var", "variables"], "6": ["resources 里", "apiVersion", "resources"], "7": ["outputs / output", "outputs"], "8": ["dependsOn"], "9": ["copy（循环", "copy"], "10": ["condition"], "11": ["resourceGroup().location", "Template function", "uniqueString", "function"], "12": ["Parameter file", "parameter file", "params.json"], "13": ["Deployment scope", "deployment scope", "targetScope"], "14": ["Incremental mode", "Incremental"], "15": ["--mode Complete", "Complete mode", "Complete 模式"], "16": ["what-if", "What-if"], "17": ["Export template", "export", "导出"], "18": ["az bicep decompile / build", "az bicep decompile", "az bicep build", "bicep build", "decompile"], "19": ["Linked / nested template", "nested template", "linked template", "module"], "20": ["Template spec", "template spec"], "21": ["Deployment stacks", "deployment stacks"], "22": ["IaaS 责任分担", "IaaS"], "23": ["Azure Hybrid Benefit", "Hybrid Benefit"], "24": ["AzureBastionSubnet", "Azure Bastion", "Bastion"], "25": ["Just-in-time VM access", "JIT"], "26": ["RDP / SSH", "=SSH", "3389", "=RDP"], "27": ["Generation 2 / Trusted launch", "Trusted launch", "Generation 2", "Gen1", "Gen2"], "28": ["Spot VM", "Spot"], "29": ["Stopped vs Stopped (deallocated)", "Stopped (deallocated)", "deallocated", "deallocate"], "30": ["Start/Stop VMs v2", "auto-shutdown", "Auto-shutdown"], "31": ["Custom Script Extension", "VM extension", "extension", "VMAccess"], "32": ["Run Command"], "33": ["Boot diagnostics / Serial console", "boot diagnostics", "serial console"], "34": ["Redeploy"], "35": ["Azure Monitor Agent"], "36": ["automatic VM guest patching", "Azure Update Manager", "Update Manager"], "37": ["Instance Metadata Service", "169.254.169.254", "IMDS"], "38": ["Service healing / memory-preserving update", "memory-preserving update", "service healing", "live migration"], "39": ["Standard_D4ads_v5", "VM size 命名", "size 命名", "名字结构"], "40": ["vCPU : 内存 比例", "1:4", "1:2", "1:8"], "41": ["CPU Credits Remaining", "B-series（burstable）", "burstable", "B-series"], "42": ["Constrained vCPU", "constrained vCPU"], "43": ["VM family"], "44": ["Resize", "resize"], "45": ["Azure Dedicated Host", "Dedicated Host"], "46": ["Reserved instance vs capacity reservation", "capacity reservation", "reserved instance"], "47": ["managed disks", "managed disk", "Managed disk", "data disk", "OS disk"], "48": ["temporary disk", "temp disk", "Temp disk"], "49": ["ephemeral OS disk", "Ephemeral OS disk"], "50": ["Host caching", "ReadWrite", "ReadOnly"], "51": ["Ultra Disk", "Ultra"], "52": ["Premium SSD v2"], "53": ["Premium SSD"], "54": ["Standard SSD / Standard HDD", "Standard HDD", "Standard SSD"], "55": ["snapshot", "Snapshot"], "56": ["Azure Compute Gallery", "image definition", "Compute Gallery", "image version"], "57": ["Server-side encryption（SSE）", "Server-side encryption", "disk encryption set", "SSE"], "58": ["Encryption at host", "encryption at host", "EncryptionAtHost"], "59": ["Azure Disk Encryption（ADE）", "Azure Disk Encryption", "BitLocker", "DM-Crypt", "ADE"], "60": ["availability sets", "Availability set", "availability set"], "61": ["fault domains", "fault domain", "Fault domain"], "62": ["update domains", "Update domain", "update domain"], "63": ["availability zones", "availability zone", "Availability zone"], "64": ["Zonal vs zone-redundant", "zone-redundant", "zonal"], "65": ["VM SLA", "99.95%", "99.99%", "99.9%"], "66": ["proximity placement group", "Proximity placement group"], "67": ["Azure Site Recovery", "Site Recovery"], "68": ["Resource move", "move"], "69": ["跨 subscription move", "跨 subscription"], "70": ["moveResources", "权限：源 RG", "Move 权限"], "71": ["Azure Resource Mover", "Resource Mover"], "72": ["Commit / Discard", "Discard", "Commit"], "73": ["Virtual Machine Scale Sets（VMSS）", "Virtual Machine Scale Sets", "scale sets", "scale set", "VMSS"], "74": ["orchestration mode", "Orchestration mode", "Flexible", "Uniform"], "75": ["Autoscale rule", "scale-out rule", "autoscale rule", "scale-in rule"], "76": ["Cooldown", "cooldown"], "77": ["Flapping", "flapping"], "78": ["Schedule-based / predictive autoscale", "Predictive autoscale", "predictive autoscale", "Schedule-based"], "79": ["Upgrade policy", "Rolling"], "80": ["Application Health extension", "Automatic OS image upgrade", "automatic instance repair", "Automatic instance repair"], "81": ["containers", "Container", "container"], "82": ["Container image / layer", "Dockerfile", "image", "layer"], "83": ["Azure Container Registry（ACR）", "Azure Container Registry", "azurecr.io", "ACR"], "84": ["Basic、Standard、Premium", "ACR SKU"], "85": ["Geo-replication（ACR）", "geo-replication"], "86": ["repository-scoped token", "az acr login", "admin user", "ACR 认证"], "87": ["AcrPull / AcrPush", "AcrDelete", "AcrPull", "AcrPush"], "88": ["az acr build", "ACR Tasks"], "89": ["Defender for Containers"], "90": ["Azure Container Instances（ACI）", "Azure Container Instances", "ACI"], "91": ["container groups", "Container group", "container group"], "92": ["az container export", "YAML vs ARM（ACI）", "YAML"], "93": ["Restart policy", "restart policy", "OnFailure"], "94": ["azurecontainer.io", "DNS name label"], "95": ["ACI volume", "emptyDir", "gitRepo"], "96": ["Azure Container Apps", "Container Apps", "container app"], "97": ["Container Apps environment"], "98": ["Workload profile", "workload profile", "Consumption"], "99": ["Ingress（Container Apps）", "Ingress", "ingress"], "100": ["Scale rule（Container Apps）", "Scale rule", "scale rule"], "101": ["KEDA"], "102": ["min replicas", "max replicas", "replicas", "replica", "Replica"], "103": ["revisions", "revision", "Revision"], "104": ["Dapr"], "105": ["Azure Kubernetes Service", "=AKS", "AKS"], "106": ["azurewebsites.net", "App Service", "web app"], "107": ["App Service plans", "App Service plan"], "108": ["Pricing tier", "pricing tier", "Standard S1", "Premium v3", "Shared D1", "Free F1", "Basic"], "109": ["IsolatedV2 / App Service Environment", "App Service Environment", "IsolatedV2", "ASE"], "110": ["Scale up vs scale out", "scale out", "Scale out", "scale up", "Scale up"], "111": ["Azure Monitor autoscale", "Rules-based autoscale"], "112": ["automatic scaling", "Automatic scaling", "prewarmed"], "113": ["Instance 上限", "instance 上限"], "114": ["apps per plan", "Apps per plan", "能放的 app 数"], "115": ["Custom domain 映射", "custom domain", "Custom domain", "A record", "CNAME"], "116": ["domain verification ID", "subdomain takeover", "TXT asuid", "asuid"], "117": ["App Service managed certificate"], "118": ["App Service certificate"], "119": ["TLS binding", "SNI SSL", "TLS/SSL", "IP SSL"], "120": ["Private / public certificate", "private certificate", "public certificate", "PFX"], "121": ["Key Vault Certificate User", "Key Vault 证书导入", "Microsoft.Web"], "122": ["deployment slots", "deployment slot", "Deployment slot", "slots", "slot"], "123": ["Swap", "swap"], "124": ["Deployment slot setting（sticky）", "Deployment slot setting", "slot-specific", "sticky"], "125": ["Swap with preview", "swap with preview"], "126": ["auto swap", "Auto swap"], "127": ["Traffic %（routing）", "x-ms-routing-name", "Traffic %"], "128": ["Automatic backup", "automatic backup"], "129": ["linked database", "partial backup", "Custom backup", "custom backup"], "130": ["run-from-ZIP", "Backup 内容"], "131": ["Restore（App Service）", "还原"], "132": ["Microsoft.Web/serverFarms", "VNet integration"], "133": ["Route all"], "134": ["Private endpoint（App Service）", "private endpoint", "Private endpoint"], "135": ["Access restrictions", "access restrictions", "Kudu", "SCM"], "136": ["Hybrid connections", "Hybrid Connections", "Azure Relay"]}};
+const cards = DATA.cards.map((c, i) => ({ id: i + 1, g: c[0], t: c[1], d: c[2], r: c[3] }));
+const gName = Object.fromEntries(DATA.groups.map(g => [g[0], g[1]]));
+const esc = s => s.replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+
+/* glossary */
+const glist = document.getElementById("glist");
+if (glist) glist.innerHTML = DATA.groups.map(g =>
+  `<h3 id="g-${g[0]}">${esc(g[1])}</h3><div class="terms">${cards.filter(c => c.g === g[0]).map(c =>
+    `<span class="term" data-id="${c.id}" tabindex="0">${esc(c.t)}</span>`).join("")}</div>`).join("");
+
+/* alias regex */
+const cs = new Map(), ci = new Map(), all = [];
+Object.entries(DATA.aliases).forEach(([id, list]) => list.forEach(a => {
+  if (a[0] === "=") { cs.set(a.slice(1), +id); all.push(a.slice(1)); }
+  else { ci.set(a.toLowerCase(), +id); all.push(a); }
+}));
+const uniq = [...new Set(all)].sort((a, b) => b.length - a.length);
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const RE = new RegExp("(?<![A-Za-z0-9])(?:" + uniq.map(reEsc).join("|") + ")(?![A-Za-z0-9])", "gi");
+const lookup = m => cs.get(m) ?? ci.get(m.toLowerCase());
+
+const root = document.getElementById("content");
+const SKIP = new Set(["A", "SPAN_FLOWREFS", "CODE", "SVG", "H1", "H2", "H3", "H4", "SCRIPT", "STYLE"]);
+let seen = new Set(), count = 0;
+const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+  acceptNode(n) {
+    if (n.nodeType === 1) {
+      if (n.id === "glist") return NodeFilter.FILTER_REJECT;
+      if (/^H[23]$/.test(n.tagName)) return NodeFilter.FILTER_ACCEPT;
+      return SKIP.has(n.tagName.toUpperCase()) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
+    }
+    return NodeFilter.FILTER_ACCEPT;
+  }
+});
+const texts = [];
+for (let n = walker.nextNode(); n; n = walker.nextNode()) texts.push(n);
+for (const n of texts) {
+  if (n.nodeType === 1) { seen = new Set(); continue; }   // 新 section：重置
+  const s = n.nodeValue; RE.lastIndex = 0;
+  if (!RE.test(s)) continue;
+  RE.lastIndex = 0;
+  const frag = document.createDocumentFragment(); let last = 0, m, hit = false;
+  while ((m = RE.exec(s))) {
+    const id = lookup(m[0]); if (!id) continue;
+    hit = true;
+    frag.append(s.slice(last, m.index));
+    const sp = document.createElement("span");
+    sp.className = "term"; sp.dataset.id = id; sp.textContent = m[0];
+    if (!seen.has(id)) { sp.tabIndex = 0; seen.add(id); }
+    frag.append(sp); count++; last = m.index + m[0].length;
+  }
+  if (!hit) continue;
+  frag.append(s.slice(last));
+  n.replaceWith(frag);
+}
+const used = new Set([...root.querySelectorAll("main .term")].map(e => e.dataset.id));
+document.getElementById("info").textContent = glist ? `共 ${cards.length} 个概念 · ${DATA.groups.length} 组` : `笔记里标出 ${count} 处概念 · 索引共 ${cards.length} 个`;
+
+/* tooltip */
+const tip = document.getElementById("tip");
+let cur = null, pinned = false, hideT = 0;
+function show(el) {
+  clearTimeout(hideT);
+  const c = cards[el.dataset.id - 1]; if (!c) return;
+  if (cur && cur !== el) cur.classList.remove("on");
+  cur = el; el.classList.add("on");
+  tip.innerHTML = `<div class="g">${esc(gName[c.g])} · #${c.id}</div><h4>${esc(c.t)}</h4>
+    <span class="lbl d">定义 / 含义</span><p>${esc(c.d)}</p><span class="lbl r">关联 / 陷阱</span><p>${esc(c.r)}</p>`;
+  tip.classList.add("show");
+  const r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+  let left = Math.min(Math.max(12, r.left), window.innerWidth - tw - 12);
+  let top = r.bottom + 8;
+  if (top + th > window.innerHeight - 8 && r.top - th - 8 > 8) top = r.top - th - 8;
+  tip.style.left = left + "px"; tip.style.top = Math.max(8, top) + "px";
+}
+function hide() { tip.classList.remove("show"); if (cur) cur.classList.remove("on"); cur = null; pinned = false; }
+document.addEventListener("mouseover", e => {
+  const t = e.target.closest(".term"); if (t && !pinned) show(t);
+  else if (e.target.closest("#tip")) clearTimeout(hideT);
+});
+document.addEventListener("mouseout", e => {
+  if (pinned) return;
+  if (e.target.closest(".term") || e.target.closest("#tip")) { hideT = setTimeout(hide, 120); }
+});
+document.addEventListener("click", e => {
+  const t = e.target.closest(".term");
+  if (t) { if (cur === t && pinned) { hide(); } else { show(t); pinned = true; } return; }
+  if (!e.target.closest("#tip")) hide();
+});
+document.addEventListener("focusin", e => { const t = e.target.closest(".term"); if (t) show(t); });
+document.addEventListener("focusout", e => { if (e.target.closest(".term") && !pinned) hide(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") hide();
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList?.contains("term")) { e.preventDefault(); e.target.click(); }
+});
+window.addEventListener("scroll", () => { if (!pinned) hide(); else if (cur) show(cur); }, { passive: true });
+
+if (location.hash.length > 1) { const tgt = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (tgt) setTimeout(() => tgt.scrollIntoView({ block: "center", behavior: "instant" }), 50); }
+}
+</script>
+</body>
+</html>
